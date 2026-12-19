@@ -16,7 +16,7 @@ Haisai helps a foreign worker in Japan who is facing harassment at work. It turn
 
 Haisai is about people, infrastructure and law, not AI: the helper says plainly that it is automated and not a person, and "Talk to a person" goes straight to the free services. In step 3 the record is anonymized by default (name, place, people present, phone numbers and emails), and any other names the worker lists become [hidden A], [hidden B] in both languages.
 
-Every page has the same header, a closing call-to-action block, a multi-column footer and a slim legal bar and a "[Hackathon demo · not a real service]" suffix in the browser tab title.
+Every page has the same header, a closing call-to-action block, a multi-column footer and a slim legal bar, and a "[Hackathon demo · not a real service]" suffix in the browser tab title.
 
 ## Files
 
@@ -31,6 +31,12 @@ Every page has the same header, a closing call-to-action block, a multi-column f
 | `assets/pages.js` | Renders the partners and resources pages |
 
 To change wording, edit the i18n files. To add or change a listing, edit `assets/data.js`.
+
+## Design versions
+
+The look is CSS. `assets/style.css` is the base ("notice"), and each file in `assets/themes/` is an alternative layered on top: `plain` (public-service website), `zine` (photocopied community flyer) and `letter` (a personal letter). Switch with the **Design** picker in the bottom-left corner, or add `?design=plain` to the address; links keep the choice.
+
+House rules for every design: no small grey text, no small uppercase labels above headlines, no rows of checkmark badges, no numbered card grids, and never two buttons side by side (one button per area; other actions are plain links).
 
 ## Real numbers
 

@@ -61,20 +61,12 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 /* ── Hero ── */
 .hero{border-bottom:var(--rule)}
 .hero-in{max-width:var(--wrap);margin:0 auto;padding:64px 22px 56px}
-.eyebrow{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.eyebrow:before{content:'';width:14px;height:14px;background:var(--red)}
 .hero-h{font-family:var(--serif);font-size:60px;line-height:1.08;letter-spacing:-.02em;font-weight:700;margin:18px 0 22px;max-width:900px}
 .hero-p{font-size:20px;line-height:1.6;max-width:720px;margin:0 0 30px}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-.trust{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px;font-weight:700}
-.trust li:before{content:'✓';color:var(--red);margin-right:6px}
-.trust li.trustlink:before{content:none}
-.how{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:var(--rule)}
-.how li{display:flex;gap:16px;padding:20px 22px 4px 0}
-.how li+li{padding-left:22px;border-left:var(--rule)}
-.how b{display:block;font-size:18px;margin-bottom:4px}
-.how p{margin:0;font-size:16px;line-height:1.55}
-.hownum{flex:none;font-family:var(--serif);font-size:40px;line-height:1;font-weight:700;color:var(--red)}
+.hero-cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.hero-note{margin:26px 0 0;font-size:17px;max-width:720px}
+.linkbtn{border:0;background:none;padding:0;color:var(--indigo);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-align:left}
+.linkbtn:hover{background:var(--yellow)}
 
 /* ── Tool layout ── */
 .layout{max-width:var(--wrap);margin:52px auto 0;padding:0 22px;display:grid;grid-template-columns:260px 1fr;gap:44px}
@@ -141,8 +133,9 @@ textarea{min-height:120px;resize:vertical;line-height:1.6}
 .btn.small{font-size:15px;padding:7px 12px}
 .primary{background:var(--indigo);border-color:var(--indigo);color:var(--white)}
 .primary:hover{background:var(--ink);border-color:var(--ink)}
-.secondary{background:var(--white);color:var(--ink)}
-.secondary:hover{background:var(--yellow)}
+/* Only one real button per area. "Secondary" actions are plain links, never a second button beside the first. */
+.btn.secondary{background:none;border:0;box-shadow:none;padding:4px 0;color:var(--indigo);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.btn.secondary:hover{background:var(--yellow)}
 .textbtn{border:0;background:none;color:var(--ink);font-size:16px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;padding:0}
 .textbtn:hover{background:var(--yellow)}
 
@@ -212,27 +205,21 @@ textarea{min-height:120px;resize:vertical;line-height:1.6}
 .diarylist .empty{display:block;text-align:center;font-size:16px;font-style:italic}
 
 /* ── People, infrastructure, law ── */
+
 .pillars{max-width:var(--wrap);margin:80px auto 0;padding:0 22px}
 .pillars h2,.dont h2{font-family:var(--serif);font-size:44px;line-height:1.1;letter-spacing:-.015em;margin:0 0 12px;max-width:860px;padding-top:18px;border-top:6px solid var(--ink)}
-.pillars .sub{font-size:20px}
-.pillargrid,.promises{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border-top:var(--rule);counter-reset:item}
-.promises{grid-template-columns:repeat(3,1fr);margin-top:0}
-.pillar,.promise{padding:18px 22px 22px 0;counter-increment:item}
-.pillar+.pillar{padding-left:22px;border-left:var(--rule)}
-.promise{padding:18px 22px 22px;border-right:var(--rule);border-bottom:var(--rule)}
-.promise:nth-child(3n+1){border-left:var(--rule)}
-.pillar:before,.promise:before{content:counter(item,decimal-leading-zero);display:block;font-family:var(--serif);font-size:44px;line-height:1;font-weight:700;color:var(--red);margin-bottom:12px}
-.pillar.ai{background:var(--indigo);color:var(--white);padding-right:22px}
-.pillar.ai:before{color:var(--yellow)}
-.pillar b,.promise b{display:block;font-size:20px;margin-bottom:6px}
-.pillar p,.promise p{margin:0;font-size:16px;line-height:1.55}
+.pillars .sub{font-size:20px;max-width:760px}
+.prose{max-width:760px;margin-top:26px}
+.prose p{margin:0 0 18px;font-size:19px;line-height:1.6}
+.prose b{font-size:21px}
+.prose b:after{content:" — ";font-weight:400}
+.prose p.ai{background:var(--indigo);color:var(--white);padding:16px 20px}
 
 /* ── What we don't do ── */
 .dont{max-width:var(--wrap);margin:80px auto 0;padding:0 22px}
 .dont .sub{max-width:860px}
-.dontlist{list-style:none;padding:0;margin:26px 0;display:grid;grid-template-columns:1fr 1fr;border-top:var(--rule)}
+.dontlist{list-style:none;padding:0;margin:26px 0;max-width:760px;border-top:var(--rule)}
 .dontlist li{position:relative;padding:14px 16px 14px 52px;border-bottom:var(--rule);font-size:17px;line-height:1.5}
-.dontlist li:nth-child(odd){border-right:var(--rule)}
 .dontlist li:before{content:'✕';position:absolute;left:14px;top:14px;width:26px;height:26px;background:var(--red);color:var(--white);font-size:15px;font-weight:800;display:grid;place-items:center}
 .paybox{background:var(--green-pale);border:var(--rule);border-left:10px solid var(--green);padding:14px 16px;font-size:17px;line-height:1.55}
 
@@ -267,15 +254,14 @@ textarea{min-height:120px;resize:vertical;line-height:1.6}
 /* ── Closing call to action: a printed poster block ── */
 .precta{margin-top:90px;background:var(--red);color:var(--white);border-top:var(--rule)}
 .precta-in{max-width:var(--wrap);margin:0 auto;padding:80px 22px;display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:end}
-.precta-eyebrow{display:inline-block;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--yellow);padding:2px 10px}
 .precta h2{font-family:var(--serif);font-size:62px;line-height:1.04;letter-spacing:-.025em;margin:18px 0 18px;font-weight:700}
 .precta p{font-size:20px;line-height:1.55;margin:0;max-width:620px}
-.precta-btns{display:flex;flex-direction:column;gap:12px}
+.precta-btns{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.ctalink{color:var(--white);font-size:19px;font-weight:700;text-decoration-thickness:2px}
+.ctalink:hover{background:var(--ink)}
 .btn.big{font-size:19px;padding:18px 26px}
 .btn.light{background:var(--white);color:var(--ink);border-color:var(--ink)}
 .btn.light:hover{background:var(--yellow)}
-.btn.ghost{background:transparent;color:var(--white);border:3px solid var(--white)}
-.btn.ghost:hover{background:var(--ink);border-color:var(--ink)}
 
 /* ── Mega footer + legal bar ── */
 .site-footer{background:var(--ink);color:var(--paper);font-size:16px}
@@ -286,7 +272,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.6}
 .site-footer p{margin:0 0 12px;line-height:1.6}
 .fmuted{font-style:italic}
 .fpriv a{color:var(--yellow);font-weight:700}
-.site-footer h4{color:var(--yellow);font-size:15px;text-transform:uppercase;letter-spacing:.1em;margin:6px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--paper)}
+.site-footer h4{color:var(--yellow);font-size:19px;margin:6px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--paper)}
 .fcol a{color:var(--paper)}
 .fcol>a{display:block;padding:4px 0;text-decoration:none;font-weight:600}
 .fcol>a:hover{background:var(--yellow);color:var(--ink)}
@@ -323,9 +309,6 @@ html:lang(ja) .stage h2{font-size:27px;line-height:1.4}
 @media(max-width:980px){
   .fwrap{grid-template-columns:repeat(4,1fr)}
   .fabout{grid-column:1/-1;max-width:640px}
-  .pillargrid{grid-template-columns:1fr 1fr}
-  .pillar:nth-child(3){padding-left:0;border-left:0}
-  .pillar:nth-child(n+3){border-top:var(--rule)}
   .top{flex-wrap:wrap;gap:8px 14px;padding-top:10px;padding-bottom:10px}
   .nav{order:3;width:100%;margin:0;overflow-x:auto}
   .topright{margin-left:auto}
@@ -336,9 +319,6 @@ html:lang(ja) .stage h2{font-size:27px;line-height:1.4}
   .hero-h{font-size:38px}
   html:lang(ja) .hero-h{font-size:31px}
   html:lang(my) .hero-h{font-size:26px}
-  .how{grid-template-columns:1fr}
-  .how li,.how li+li{padding:16px 0 12px;border-left:0}
-  .how li+li{border-top:var(--rule)}
   .layout{display:block;margin-top:30px}
   .side{position:static;margin-bottom:20px}
   .steps{display:flex;overflow:auto;gap:6px;padding-bottom:4px;border-top:0}
@@ -347,7 +327,6 @@ html:lang(ja) .stage h2{font-size:27px;line-height:1.4}
   .num{width:24px;height:24px;font-size:14px}
   .card{padding:22px 18px}
   .choices,.row,.records,.dontlist,.contactgrid{grid-template-columns:1fr}
-  .dontlist li:nth-child(odd){border-right:0}
   .recpane textarea,.recpane pre{min-height:300px}
   .morebox{flex-direction:column;align-items:flex-start}
   .chatbody{height:260px}
@@ -358,9 +337,6 @@ html:lang(ja) .stage h2{font-size:27px;line-height:1.4}
   .precta h2{font-size:40px}
   html:lang(ja) .precta h2{font-size:31px}
   html:lang(my) .precta h2{font-size:26px}
-  .promises{grid-template-columns:1fr}
-  .promise,.promise:nth-child(3n+1){border-left:var(--rule)}
-  .pillars h2,.dont h2{font-size:32px}
   html:lang(ja) .pillars h2,html:lang(ja) .dont h2{font-size:27px}
   .flegal{margin-left:0}
   .diarylist li{grid-template-columns:1fr}
@@ -369,10 +345,6 @@ html:lang(ja) .stage h2{font-size:27px;line-height:1.4}
 }
 @media(max-width:480px){
   .fwrap{grid-template-columns:1fr}
-  .pillargrid{grid-template-columns:1fr}
-  .pillar,.pillar+.pillar,.pillar:nth-child(3){padding-left:0;border-left:0;border-top:var(--rule)}
-  .pillar:first-child{border-top:0}
-  .pillar.ai{padding-left:18px}
   .exit{padding:6px 10px}
   .brandname{font-size:21px}
 }
@@ -387,3 +359,8 @@ html:lang(ja) .stage h2{font-size:27px;line-height:1.4}
   .recpane textarea,.recpane pre{min-height:0;border:0;padding:0;background:none}
   .recpane textarea{height:auto}
 }
+
+/* ── Design picker (hackathon only: compare design versions) ── */
+.designpick{position:fixed;left:14px;bottom:14px;z-index:50;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:6px 8px 6px 12px;font:700 14px/1 var(--sans);border:2px solid #fff}
+.designpick select{width:auto;padding:4px 30px 4px 8px!important;font-size:14px;border:2px solid #fff;background-color:#fff;color:#141414}
+@media print{.designpick{display:none}}

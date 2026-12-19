@@ -59,13 +59,12 @@ function renderChrome() {
     <section class="precta" aria-labelledby="ctaH">
       <div class="precta-in">
         <div class="precta-text">
-          <div class="precta-eyebrow" data-i18n="ctaEyebrow"></div>
           <h2 id="ctaH" data-i18n="ctaH"></h2>
           <p data-i18n="ctaP"></p>
         </div>
         <div class="precta-btns">
           <a class="btn big light" href="index.html#start" data-keep-lang data-i18n="heroStart"></a>
-          <a class="btn big ghost" href="resources.html" data-keep-lang data-i18n="ctaPerson"></a>
+          <a class="ctalink" href="resources.html" data-keep-lang data-i18n="ctaPerson"></a>
         </div>
       </div>
     </section>
@@ -140,7 +139,10 @@ function applyLang(lang) {
   $$("[data-keep-lang]").forEach((a) => {
     a.dataset.base ||= a.getAttribute("href");
     const [path, hash] = a.dataset.base.split("#");
-    a.href = path + (lang === "en" ? "" : "?lang=" + lang) + (hash ? "#" + hash : "");
+    const q = new URLSearchParams();
+    if (lang !== "en") q.set("lang", lang);
+    if (HAISAI.theme !== THEMES[0]) q.set("design", HAISAI.theme);
+    a.href = path + (q.toString() ? "?" + q : "") + (hash ? "#" + hash : "");
   });
   const url = new URL(location.href);
   lang === "en" ? url.searchParams.delete("lang") : url.searchParams.set("lang", lang);
@@ -196,10 +198,36 @@ function quickExit() {
   window.location.replace("https://www.google.com/search?q=weather");
 }
 
+/* ───────── Design versions (for comparing looks during the hackathon) ─────────
+   Each version is one CSS file in assets/themes/ layered over style.css.
+   Pick one with ?design=<name>; links keep it, like the language. */
+
+const THEMES = ["notice", "plain", "zine", "letter"];
+HAISAI.theme = THEMES.includes(new URLSearchParams(location.search).get("design"))
+  ? new URLSearchParams(location.search).get("design")
+  : THEMES[0];
+if (HAISAI.theme !== THEMES[0])
+  document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="assets/themes/${HAISAI.theme}.css">`);
+document.documentElement.dataset.design = HAISAI.theme;
+
+function renderDesignPicker() {
+  const opts = THEMES.map((n) => `<option value="${n}"${n === HAISAI.theme ? " selected" : ""}>${n}</option>`).join("");
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    `<label class="designpick"><span>Design</span><select>${opts}</select></label>`
+  );
+  document.querySelector(".designpick select").addEventListener("change", (e) => {
+    const url = new URL(location.href);
+    e.target.value === THEMES[0] ? url.searchParams.delete("design") : url.searchParams.set("design", e.target.value);
+    location.href = url;
+  });
+}
+
 /* ───────── Start ───────── */
 
 function startPage() {
   renderChrome();
+  renderDesignPicker();
   if (!$("toast")) document.body.insertAdjacentHTML("beforeend", '<div class="toast" id="toast" role="status" aria-live="polite"></div>');
   document.addEventListener("keydown", (e) => e.key === "Escape" && e.shiftKey && quickExit());
   $$(".langsel").forEach((s) => s.addEventListener("change", onLangChange));

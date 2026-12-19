@@ -99,7 +99,6 @@ addStrings({
     prAnonHtml: "<li><strong>Start anonymous.</strong> No name is needed. A nickname is only used inside your record.</li><li><strong>Anonymize the record.</strong> On by default in step 3: your name, the place and the people present are replaced, and phone numbers and emails are hidden.</li><li><strong>Hide your own words.</strong> List any other names, such as your supervisor or company, and they become [hidden A], [hidden B] in both languages.</li><li><strong>You read it last.</strong> No tool finds every detail that could identify you, so you see exactly what would be shared before anything happens.</li>",
     prLimitsH: "What no app can protect",
     prLimitsHtml: "<strong>Your device matters too.</strong> If your phone is shared or provided by your employer, someone could see your browser history or screenshots. Use a private browsing window, clear your history afterwards, and use <strong>Leave quickly</strong> (or Shift+Esc) if someone comes near. In this demo, please don't enter real personal information at all.",
-    prSource: "See the source code ↗",
   },
 
   ja: {
@@ -191,7 +190,6 @@ addStrings({
     prAnonHtml: "<li><strong>匿名で始める。</strong>名前は不要です。ニックネームは記録の中だけで使います。</li><li><strong>記録を匿名にする。</strong>ステップ3で最初からオン。名前、場所、その場にいた人を置き換え、電話番号とメールを伏せます。</li><li><strong>自分で言葉を伏せる。</strong>上司や会社などの名前を書き出すと、両方の言語で［伏字A］［伏字B］になります。</li><li><strong>最後に読むのはあなた。</strong>個人が特定される情報をすべて見つけられる道具はありません。何かが起きる前に、共有される内容をそのまま確認できます。</li>",
     prLimitsH: "アプリでは守れないこと",
     prLimitsHtml: "<strong>端末にも気をつけてください。</strong>スマートフォンを誰かと共用していたり、勤務先から支給されたものだったりすると、閲覧履歴やスクリーンショットを見られるおそれがあります。プライベートブラウズを使い、終わったら履歴を消し、誰かが近づいたら<strong>すぐに閉じる</strong>ボタン（Shift+Esc）を使ってください。このデモでは本当の個人情報は入力しないでください。",
-    prSource: "ソースコードを見る ↗",
   },
 
   my: {
@@ -287,6 +285,5 @@ addStrings({
     prAnonHtml: "<li><strong>အမည်မသိဖြင့် စတင်ပါ။</strong> အမည် မလိုပါ။ အမည်ပြောင်ကို မှတ်တမ်းအတွင်း၌သာ သုံးသည်။</li><li><strong>မှတ်တမ်းကို အမည်ဖျောက်ပါ။</strong> အဆင့် ၃ တွင် မူလအားဖြင့် ဖွင့်ထားသည်: သင့်အမည်၊ နေရာနှင့် ရှိနေသူများကို အစားထိုးပြီး ဖုန်းနံပါတ်နှင့် အီးမေးလ်များကို ဖျောက်သည်။</li><li><strong>ကိုယ်တိုင် ဖျောက်ပါ။</strong> ကြီးကြပ်သူ သို့မဟုတ် ကုမ္ပဏီ ကဲ့သို့ အခြား အမည်များကို ရေးထည့်လျှင် ဘာသာစကား နှစ်ခုလုံးတွင် [ဖျောက် A]၊ [ဖျောက် B] ဖြစ်သွားမည်။</li><li><strong>နောက်ဆုံး သင်ဖတ်ပါ။</strong> သင့်ကို ဖော်ထုတ်နိုင်သော အသေးစိတ်တိုင်းကို မည်သည့် ကိရိယာမျှ ရှာမတွေ့နိုင်ပါ။ ထို့ကြောင့် ဘာမှ မဖြစ်မီ မျှဝေမည့် အရာကို အတိအကျ မြင်ရပါမည်။</li>",
     prLimitsH: "မည်သည့် app မျှ မကာကွယ်နိုင်သည်များ",
     prLimitsHtml: "<strong>သင့်စက်လည်း အရေးကြီးပါသည်။</strong> သင့်ဖုန်းကို အခြားသူနှင့် မျှသုံးလျှင် သို့မဟုတ် အလုပ်ရှင်က ပေးထားလျှင် browser မှတ်တမ်း သို့မဟုတ် screenshot များကို တစ်စုံတစ်ယောက် မြင်နိုင်သည်။ private browsing ကို သုံးပါ၊ ပြီးလျှင် မှတ်တမ်းကို ရှင်းပါ၊ တစ်စုံတစ်ယောက် နီးလာလျှင် ထွက်ရန် ခလုတ် (Shift+Esc) ကို သုံးပါ။ ဤဒီမိုတွင် အမှန်တကယ် ကိုယ်ရေးအချက်အလက် လုံးဝ မထည့်ပါနှင့်။",
-    prSource: "source code ကြည့်ရန် ↗",
   },
 });

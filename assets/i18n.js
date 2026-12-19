@@ -32,17 +32,9 @@ addStrings({
     footerSource: "Source code on GitHub",
 
     /* Hero */
-    heroEyebrow: "People · Infrastructure · Law",
     heroHtml: "You don't have to face it <mark>alone</mark>. Haisai helps you reach the people who can help.",
     heroP: "Japan already has free labour offices, counsellors, unions and lawyers, and its labour law protects foreign workers too. Haisai is not a person and won't pretend to be one. It helps you put what happened into words, in your language and in Japanese, so your first conversation with a real person goes further.",
     heroStart: "Start privately →",
-    heroSample: "Try a sample case",
-    how1T: "Tell your story",
-    how1: "In your own language, at your own pace. A guide asks simple, neutral questions.",
-    how2T: "Get a clear record",
-    how2: "Your own words next to a Japanese version, with dates and records listed.",
-    how3T: "Choose who to talk to",
-    how3: "Free hotlines, labour bureaus, unions and support groups. You decide.",
 
     /* Sidebar */
     step1: "Start",
@@ -248,10 +240,6 @@ addStrings({
 
     nav_privacy: "Privacy",
     footerPrivacy: "No accounts · no tracking · nothing stored",
-    trust1: "No account",
-    trust2: "Nothing stored",
-    trust3: "Nothing shared without you",
-    trust4: "Anonymous by default",
     trustMore: "How we protect you →",
     privBoxT: "Stays on this device",
     privBox: "Nothing you type is sent or saved. Closing the page deletes it.",
@@ -278,10 +266,12 @@ addStrings({
     pil4: "AI only helps with listening, structure and translation drafts. It never decides, never advises on your case, and never pretends to be human.",
     dont6: "No storing, selling or tracking. No accounts, no ads, no analytics.",
 
-    ctaEyebrow: "Free · private · in your language",
+    heroSampleLink: "Or try it first with a made-up example",
+    heroNote: "No account. Nothing is stored, and nothing is shared unless you say so.",
+
     ctaH: "Whenever you're ready, a real person is ready to listen.",
     ctaP: "Prepare your story privately first, or go straight to the free services. Either way, you choose what happens next.",
-    ctaPerson: "Talk to a real person",
+    ctaPerson: "Or talk to a real person now →",
     fUse: "Use Haisai",
     fStart: "Start privately",
     fTrust: "Trust",
@@ -315,17 +305,9 @@ addStrings({
     footerEmergencyHtml: '<a href="tel:110">110</a> 警察 · <a href="tel:119">119</a> 消防・救急',
     footerSource: "GitHub のソースコード",
 
-    heroEyebrow: "人・仕組み・法律",
     heroHtml: "ひとりで<mark>抱え込まなくていい</mark>。Haisai は、力になれる人のもとへ届くお手伝いをします。",
     heroP: "日本には無料の労働相談窓口、カウンセラー、労働組合、弁護士がすでにあり、労働法は外国人労働者も守ります。Haisai は人ではなく、人のふりもしません。起きたことをあなたの言葉と日本語で整理し、実際の相談相手との最初の会話を実りあるものにするお手伝いをします。",
     heroStart: "ひとりで始める →",
-    heroSample: "サンプルの事例を試す",
-    how1T: "話す",
-    how1: "自分の言葉で、自分のペースで。ガイドが簡単で中立的な質問をします。",
-    how2T: "分かりやすい記録にする",
-    how2: "あなた自身の言葉と日本語版を並べて、日付と記録を整理します。",
-    how3T: "相談先を選ぶ",
-    how3: "無料の電話相談、労働局、労働組合、支援団体。決めるのはあなたです。",
 
     step1: "はじめに",
     step2: "話す",
@@ -521,10 +503,6 @@ addStrings({
 
     nav_privacy: "プライバシー",
     footerPrivacy: "アカウント不要・追跡なし・保存なし",
-    trust1: "アカウント不要",
-    trust2: "何も保存しません",
-    trust3: "同意なしに共有しません",
-    trust4: "最初から匿名",
     trustMore: "プライバシーの守り方 →",
     privBoxT: "この端末の中だけ",
     privBox: "入力した内容は送信も保存もされません。ページを閉じると消えます。",
@@ -551,10 +529,12 @@ addStrings({
     pil4: "AI は聞き取り、整理、翻訳の下書きだけを手伝います。判断せず、個別の助言をせず、人のふりもしません。",
     dont6: "保存、販売、追跡はしません。アカウント、広告、アクセス解析もありません。",
 
-    ctaEyebrow: "無料・プライバシー重視・あなたの言語で",
+    heroSampleLink: "まずは架空の例で試してみる",
+    heroNote: "アカウントは不要です。何も保存されず、あなたが決めない限り何も共有されません。",
+
     ctaH: "準備ができたら、話を聞く人が待っています。",
     ctaP: "まずはひとりで話を整理しても、すぐに無料の窓口に相談してもかまいません。次に何をするかは、あなたが決めます。",
-    ctaPerson: "実際の人に相談する",
+    ctaPerson: "または、今すぐ実際の人に相談する →",
     fUse: "Haisai を使う",
     fStart: "匿名ではじめる",
     fTrust: "信頼",
@@ -588,17 +568,9 @@ addStrings({
     footerEmergencyHtml: '<a href="tel:110">110</a> ရဲ · <a href="tel:119">119</a> မီးသတ်နှင့် လူနာတင်ယာဉ်',
     footerSource: "GitHub ရှိ source code",
 
-    heroEyebrow: "လူ · အခြေခံအဆောက်အအုံ · ဥပဒေ",
     heroHtml: "<mark>တစ်ယောက်တည်း</mark> ရင်မဆိုင်ရပါ။ ကူညီနိုင်သူများထံ ရောက်အောင် Haisai က ကူညီပေးပါသည်။",
     heroP: "ဂျပန်တွင် အခမဲ့ အလုပ်သမား ရုံးများ၊ အကြံပေးများ၊ သမဂ္ဂများနှင့် ရှေ့နေများ ရှိပြီးသား ဖြစ်ပြီး အလုပ်သမား ဥပဒေသည် နိုင်ငံခြားသား အလုပ်သမားများကိုလည်း ကာကွယ်ပါသည်။ Haisai သည် လူ မဟုတ်ပါ၊ လူဟန်လည်း မဆောင်ပါ။ ဖြစ်ခဲ့သည်ကို သင့်ဘာသာစကားနှင့် ဂျပန်ဘာသာဖြင့် ပြုစုရန် ကူညီပေးသဖြင့် အမှန်တကယ် လူတစ်ဦးနှင့် ပထမဆုံး စကားပြောရာတွင် ပိုမို အကျိုးရှိစေပါသည်။",
     heroStart: "လျှို့ဝှက်စွာ စတင်ရန် →",
-    heroSample: "နမူနာ ကိစ္စကို စမ်းကြည့်ရန်",
-    how1T: "သင့်အကြောင်း ပြောပါ",
-    how1: "သင့်ဘာသာစကားဖြင့်၊ သင့်အရှိန်ဖြင့်။ လမ်းညွှန်က ရိုးရှင်းပြီး ဘက်မလိုက်သော မေးခွန်းများ မေးသည်။",
-    how2T: "ရှင်းလင်းသော မှတ်တမ်း ရယူပါ",
-    how2: "သင့်စကားလုံးများနှင့် ဂျပန်ဘာသာပြန်ကို ဘေးချင်းယှဉ်၍ ရက်စွဲများ၊ မှတ်တမ်းများနှင့်အတူ။",
-    how3T: "မည်သူနှင့် ပြောမလဲ ရွေးပါ",
-    how3: "အခမဲ့ hotline များ၊ အလုပ်သမားရုံးများ၊ သမဂ္ဂများ၊ အကူအညီပေးအဖွဲ့များ။ သင် ဆုံးဖြတ်ပါ။",
 
     step1: "စတင်ရန်",
     step2: "သင့်အကြောင်း ပြောပါ",
@@ -796,10 +768,6 @@ addStrings({
 
     nav_privacy: "ကိုယ်ရေးလုံခြုံမှု",
     footerPrivacy: "အကောင့် မလို · ခြေရာခံခြင်း မရှိ · ဘာမှ မသိမ်း",
-    trust1: "အကောင့် မလို",
-    trust2: "ဘာမှ မသိမ်းဆည်းပါ",
-    trust3: "သင့်ခွင့်ပြုချက်မပါဘဲ မမျှဝေပါ",
-    trust4: "မူလအားဖြင့် အမည်မသိ",
     trustMore: "သင့်ကို မည်သို့ ကာကွယ်သနည်း →",
     privBoxT: "ဤစက်ပေါ်တွင်သာ",
     privBox: "သင်ရိုက်ထည့်သမျှ မပို့ပါ၊ မသိမ်းပါ။ စာမျက်နှာကို ပိတ်လျှင် ပျက်သွားပါမည်။",
@@ -826,10 +794,12 @@ addStrings({
     pil4: "AI သည် နားထောင်ခြင်း၊ စီစဉ်ခြင်းနှင့် ဘာသာပြန် မူကြမ်းများတွင်သာ ကူညီသည်။ ဆုံးဖြတ်ခြင်း၊ သင့်ကိစ္စအတွက် အကြံပေးခြင်းနှင့် လူဟန်ဆောင်ခြင်း ဘယ်တော့မှ မလုပ်ပါ။",
     dont6: "သိမ်းဆည်းခြင်း၊ ရောင်းချခြင်း၊ ခြေရာခံခြင်း မလုပ်ပါ။ အကောင့်၊ ကြော်ငြာ၊ analytics မရှိပါ။",
 
-    ctaEyebrow: "အခမဲ့ · လုံခြုံ · သင့်ဘာသာစကားဖြင့်",
+    heroSampleLink: "သို့မဟုတ် စိတ်ကူးယဉ် ဥပမာဖြင့် အရင် စမ်းကြည့်ရန်",
+    heroNote: "အကောင့် မလိုပါ။ ဘာမှ မသိမ်းဆည်းဘဲ သင်ခွင့်ပြုမှသာ မျှဝေပါသည်။",
+
     ctaH: "သင် အသင့်ဖြစ်သည့်အခါ နားထောင်ပေးမည့် လူတစ်ဦး အသင့်ရှိပါသည်။",
     ctaP: "သင့်ဇာတ်လမ်းကို လျှို့ဝှက်စွာ အရင် ပြင်ဆင်နိုင်သလို အခမဲ့ ဝန်ဆောင်မှုများထံ တိုက်ရိုက်လည်း သွားနိုင်သည်။ နောက်ဘာလုပ်မည်ကို သင်ကသာ ရွေးချယ်ပါသည်။",
-    ctaPerson: "အမှန်တကယ် လူတစ်ဦးနှင့် စကားပြောရန်",
+    ctaPerson: "သို့မဟုတ် ယခုပင် အမှန်တကယ် လူတစ်ဦးနှင့် စကားပြောရန် →",
     fUse: "Haisai ကို သုံးရန်",
     fStart: "လျှို့ဝှက်စွာ စတင်ရန်",
     fTrust: "ယုံကြည်မှု",
