@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Haisai — Contact (demo) [Hackathon demo · not a real service]</title>
+  <meta name="description" content="Hackathon demo, not a real service. Contact page for a hackathon demo. The address, phone and email are fictional.">
+  <meta name="theme-color" content="#1f5f7a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="contact">
+<!-- Text: assets/i18n-pages.js. Listings: assets/data.js. Header/footer: assets/shared.js. -->
+<div id="site-header"></div>
+
+<main id="main" class="page">
+  <header class="pagehead">
+    <h1 data-i18n="cH"></h1>
+  </header>
+  <div class="notice warn" data-i18n-html="cDisclaimerHtml"></div>
+
+  <div class="contactgrid">
+    <section class="card">
+      <h2 class="cardh"><span data-i18n="cOfficeH"></span> <span class="badge fake" data-i18n="cFake"></span></h2>
+      <dl class="contactlist">
+        <dt data-i18n="cAddrL"></dt><dd data-i18n="cAddr"></dd>
+        <dt data-i18n="cPhoneL"></dt><dd class="strike">000-0000-0000</dd>
+        <dt data-i18n="cEmailL"></dt><dd class="strike">hello@haisai.example</dd>
+      </dl>
+      <div class="mapfake" aria-hidden="true"><span>📍</span></div>
+    </section>
+
+    <div class="stack">
+      <section class="card">
+        <h2 class="cardh" data-i18n="cNeedHelpH"></h2>
+        <p data-i18n="cNeedHelp"></p>
+        <a class="btn primary" href="resources.html" data-keep-lang data-i18n="nav_resources"></a>
+      </section>
+      <section class="card">
+        <h2 class="cardh" data-i18n="cTeamH"></h2>
+        <p data-i18n="cTeam"></p>
+      </section>
+      <section class="card">
+        <h2 class="cardh" data-i18n="cFeedbackH"></h2>
+        <p data-i18n="cFeedback"></p>
+        <a class="btn secondary" href="https://github.com/karegeo/haisai/issues" target="_blank" rel="noreferrer" data-i18n="cIssues"></a>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/i18n-pages.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/shared.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

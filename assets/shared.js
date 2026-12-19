@@ -1,0 +1,159 @@
+/* Haisai — shared by every page: header, footer, language, quick exit, toast.
+   Each page has <div id="site-header"></div> and <div id="site-footer"></div>
+   and sets <body data-page="home|partners|resources|contact">. */
+
+const HAISAI = { lang: "en", hooks: [] };
+const REPO_URL = "https://github.com/karegeo/haisai";
+
+const $ = (id) => document.getElementById(id);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const t = (key) => I18N[HAISAI.lang]?.[key] ?? I18N.en[key] ?? key;
+const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+const telHref = (phone) => "tel:" + phone.replace(/[^\d+]/g, "");
+
+/* ───────── Header & footer ───────── */
+
+const BRANDMARK =
+  '<svg class="brandmark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="11" fill="#f3c9a8"/><path d="M6 40c6.5 0 6.5-4 13-4s6.5 4 13 4 6.5-4 13-4 6.5 4 13 4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+
+const NAV = [
+  ["home", "index.html", "nav_home"],
+  ["partners", "partners.html", "nav_partners"],
+  ["resources", "resources.html", "nav_resources"],
+  ["contact", "contact.html", "nav_contact"],
+];
+
+function renderChrome() {
+  const page = document.body.dataset.page;
+  const navLinks = NAV.map(
+    ([id, href, key]) =>
+      `<a href="${href}" data-keep-lang data-i18n="${key}"${id === page ? ' aria-current="page"' : ""}></a>`
+  ).join("");
+
+  $("site-header").outerHTML = `
+    <a class="skip" href="#main" data-i18n="skip"></a>
+    <div class="demobar" role="note"><span class="demotag">DEMO</span> <span data-i18n="demoBanner"></span></div>
+    <header class="top">
+      <a class="brand" href="index.html" data-keep-lang>
+        ${BRANDMARK}<span class="brandname">Haisai</span><span class="brandsub" data-i18n="brandsub"></span>
+      </a>
+      <nav class="nav" aria-label="Main">${navLinks}</nav>
+      <div class="topright">
+        <label class="langpick"><span class="sr" data-i18n="langLabel"></span>
+          <select class="langsel">
+            <option value="en">English</option><option value="ja">日本語</option><option value="my">မြန်မာ</option>
+          </select>
+        </label>
+        <button class="exit" type="button" data-i18n="exit" data-i18n-title="exitTitle"></button>
+      </div>
+    </header>`;
+
+  $("site-footer").outerHTML = `
+    <footer class="site-footer">
+      <div class="fwrap">
+        <div class="fcol fabout">
+          <div class="brand">${BRANDMARK}<span class="brandname">Haisai</span><span class="demotag">DEMO</span></div>
+          <p data-i18n="footerAbout"></p>
+          <p class="fmuted" data-i18n="footerAI"></p>
+        </div>
+        <div class="fcol">
+          <h4 data-i18n="footerPages"></h4>
+          ${NAV.map(([, href, key]) => `<a href="${href}" data-keep-lang data-i18n="${key}"></a>`).join("")}
+        </div>
+        <div class="fcol">
+          <h4 data-i18n="footerEmergency"></h4>
+          <p data-i18n-html="footerEmergencyHtml"></p>
+          <p>TELL Lifeline <a href="tel:0357740992">03-5774-0992</a></p>
+        </div>
+      </div>
+      <div class="fbottom">© 2026 Team Haisai · <a href="${REPO_URL}" target="_blank" rel="noreferrer" data-i18n="footerSource"></a></div>
+    </footer>`;
+
+  $$(".exit").forEach((b) => b.addEventListener("click", quickExit));
+  $$("[data-keep-lang]").forEach((a) => (a.dataset.base = a.getAttribute("href")));
+}
+
+/* ───────── Language ───────── */
+
+function applyLang(lang) {
+  if (!I18N[lang]) return;
+  HAISAI.lang = lang;
+  document.documentElement.lang = lang;
+  document.title = `${t("pageTitle_" + document.body.dataset.page)} ${t("titleSuffix")}`;
+  $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $$("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
+  $$("[data-i18n-ph]").forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
+  $$("[data-i18n-title]").forEach((el) => (el.title = t(el.dataset.i18nTitle)));
+  $$(".langsel").forEach((s) => (s.value = lang));
+  $$(".langnote").forEach((n) => (n.hidden = true));
+  // Carry the language across pages in the URL (nothing is stored on the device).
+  $$("[data-keep-lang]").forEach((a) => {
+    a.dataset.base ||= a.getAttribute("href");
+    const [path, hash] = a.dataset.base.split("#");
+    a.href = path + (lang === "en" ? "" : "?lang=" + lang) + (hash ? "#" + hash : "");
+  });
+  const url = new URL(location.href);
+  lang === "en" ? url.searchParams.delete("lang") : url.searchParams.set("lang", lang);
+  history.replaceState(null, "", url);
+  HAISAI.hooks.forEach((fn) => fn(lang));
+}
+
+function onLangChange(e) {
+  if (e.target.value === "other") {
+    // Keep the current language and explain what is available instead.
+    $$(".langnote").forEach((n) => (n.hidden = false));
+    $$(".langsel").forEach((s) => (s.value = s.querySelector('option[value="other"]') ? "other" : HAISAI.lang));
+    return;
+  }
+  applyLang(e.target.value);
+}
+
+/* ───────── Resource cards (used on resources.html and in step 4) ───────── */
+
+function resourceCard(r) {
+  const L = HAISAI.lang;
+  const phones = r.phones
+    ? r.phones.map((p) => `<span class="phone"><small>${pick(p.label, L)}</small> <a href="${telHref(p.phone)}">${p.phone}</a></span>`).join("")
+    : r.phone
+    ? `<span class="phone"><a href="${telHref(r.phone)}">${r.phone}</a></span>`
+    : "";
+  const row = (label, val) => (val ? `<div class="rrow"><small>${t(label)}</small><span>${val}</span></div>` : "");
+  return `
+    <article class="rcard">
+      <div class="rhead"><h3>${pick(r.name, L)}</h3><span class="badge real">${t("rReal")}</span></div>
+      ${phones ? `<div class="phones">${phones}</div>` : ""}
+      <p>${pick(r.desc, L)}</p>
+      ${row("rLangs", pick(r.langs, L))}
+      ${row("rHours", pick(r.hours, L))}
+      ${row("rAddress", pick(r.address, L))}
+      ${r.url ? `<a class="rlink" href="${r.url}" target="_blank" rel="noreferrer">${t("rOfficial")}</a>` : ""}
+    </article>`;
+}
+
+/* ───────── Small helpers ───────── */
+
+let toastTimer;
+function toast(msg) {
+  const x = $("toast");
+  x.textContent = msg;
+  x.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => x.classList.remove("on"), 2800);
+}
+
+/* Leave quickly: replace this page in history and go somewhere neutral. */
+function quickExit() {
+  window.location.replace("https://www.google.com/search?q=weather");
+}
+
+/* ───────── Start ───────── */
+
+function startPage() {
+  renderChrome();
+  if (!$("toast")) document.body.insertAdjacentHTML("beforeend", '<div class="toast" id="toast" role="status" aria-live="polite"></div>');
+  document.addEventListener("keydown", (e) => e.key === "Escape" && e.shiftKey && quickExit());
+  $$(".langsel").forEach((s) => s.addEventListener("change", onLangChange));
+  const urlLang = new URLSearchParams(location.search).get("lang");
+  const browserLang = (navigator.language || "en").slice(0, 2);
+  applyLang(I18N[urlLang] ? urlLang : I18N[browserLang] ? browserLang : "en");
+}

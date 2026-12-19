@@ -1,33 +1,48 @@
 # Haisai
 
-Worker support, on your terms. A prototype from Team Haisai (B2), JAPAN BY CHOICE Global Builders Hackathon, Beppu, December 2026.
+**Hackathon demo, not a real service.** A prototype from Team Haisai (B2), JAPAN BY CHOICE Global Builders Hackathon, Beppu, December 2026.
 
-Haisai helps a worker in Japan organize a workplace concern, prepare a clear record in their own words, and choose whether to seek human support. This is a client-side demo: nothing is sent or stored.
+Haisai helps a foreign worker in Japan who is facing harassment at work. It turns their account into a clear record in their own words, with a Japanese version next to it, and points them to the right free office. It never judges the case, never contacts anyone on the worker's behalf and never takes a fee for a referral (Attorney Act, Article 72). Everything runs in the browser: nothing is sent or stored.
+
+## Pages
+
+| Page | What it shows |
+|---|---|
+| `index.html` | Landing, the five-step flow (concern → guided interview → two-language record → where to get help → next step), the private incident diary, and "what we deliberately don't do" |
+| `partners.html` | Fictional partners: free/pro bono and paid, including joke references (Daredevil, Atticus Finch, Ace Attorney, Better Call Saul), plus "who does what in Japan" |
+| `resources.html` | **Real** free services and official law resources: 110/119, TELL Lifeline, Yorisoi, MHLW hotline, Oita Labour Bureau, Houterasu, labour-law translations |
+| `contact.html` | A fictional office address, clearly marked as not real |
+
+Every page has the same header and footer and a "[Hackathon demo · not a real service]" suffix in the browser tab title.
 
 ## Files
 
 | File | What it holds |
 |---|---|
-| `index.html` | Page content and the five stages |
 | `assets/style.css` | Design. Colours and fonts are variables at the top |
-| `assets/i18n.js` | All visible text, in English, 日本語 and မြန်မာ. Edit wording here |
-| `assets/app.js` | Demo logic: stage navigation, language switching, guide replies, draft generation |
-| `assets/favicon.svg` | Tab icon |
-| `.nojekyll` | Tells GitHub Pages to serve files as they are |
+| `assets/i18n.js` | Text for the header, footer and main flow, in English, 日本語 and မြန်မာ |
+| `assets/i18n-pages.js` | Text for the partners, resources and contact pages |
+| `assets/data.js` | Listings: real resources (`RESOURCES`), fictional partners (`PARTNERS`) and the sample case (`SAMPLE`) |
+| `assets/shared.js` | Header, footer, language switching, quick exit, toasts |
+| `assets/app.js` | Main flow: interview, record builder, diary, help and next-step cards |
+| `assets/pages.js` | Renders the partners and resources pages |
+
+To change wording, edit the i18n files. To add or change a listing, edit `assets/data.js`.
+
+## Real numbers
+
+The phone numbers, hours and addresses in `RESOURCES` were checked on 2026-12-19 against the official pages linked from each card. They change, so check them again before a demo and update `CHECKED` in `assets/data.js`.
 
 ## Languages
 
-The page opens in the browser's language if it is English, Japanese or Burmese, otherwise English. You can force one with `?lang=ja` or `?lang=my` in the URL.
+The page opens in the browser's language if it is English, Japanese or Burmese, otherwise English. Force one with `?lang=ja` or `?lang=my`. Links between pages keep the chosen language.
 
-Every string has a key in `assets/i18n.js`. A key missing from one language falls back to English. The Japanese and Burmese text was machine-drafted, so a native speaker should check it.
+A key missing from one language falls back to English. The Japanese and Burmese text was machine-drafted, so a native speaker should check it.
 
 ## Publish with GitHub Pages
 
-1. Open the repository on GitHub, then **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Pick the branch (e.g. `main`) and the folder `/ (root)`, then **Save**.
-4. After a minute the site is at `https://karegeo.github.io/haisai/`.
+Settings → Pages → Deploy from a branch → `main`, folder `/ (root)`. The site is at `https://karegeo.github.io/haisai/`.
 
 ## Run locally
 
-Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit `http://localhost:8000`.
+Run `python3 -m http.server` in this folder and visit `http://localhost:8000`.
