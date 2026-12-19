@@ -29,6 +29,10 @@
         <a class="btn primary" href="#start" data-i18n="heroStart"></a>
         <button class="btn secondary" type="button" data-action="sample" data-i18n="heroSample"></button>
       </div>
+      <ul class="trust">
+        <li data-i18n="trust1"></li><li data-i18n="trust2"></li><li data-i18n="trust3"></li><li data-i18n="trust4"></li>
+        <li class="trustlink"><a href="privacy.html" data-keep-lang data-i18n="trustMore"></a></li>
+      </ul>
       <ol class="how">
         <li><span class="hownum">1</span><div><b data-i18n="how1T"></b><p data-i18n="how1"></p></div></li>
         <li><span class="hownum">2</span><div><b data-i18n="how2T"></b><p data-i18n="how2"></p></div></li>
@@ -49,6 +53,12 @@
       </ol>
 
       <button type="button" class="diarybtn" data-action="diary">📓 <span data-i18n="diaryBtn"></span> <span class="count" id="diaryCount" hidden></span></button>
+
+      <div class="privbox">
+        <strong data-i18n="privBoxT"></strong>
+        <span data-i18n="privBox"></span>
+        <button type="button" class="textbtn" data-action="reset" data-i18n="deleteAll"></button>
+      </div>
 
       <div class="urgent">
         <strong data-i18n="urgentTitle"></strong>
@@ -162,6 +172,7 @@
             <button type="button" data-ask="write" data-i18n="q_write"></button>
             <button type="button" data-ask="options" data-i18n="q_options"></button>
             <button type="button" data-ask="lang" data-i18n="q_lang"></button>
+            <button type="button" data-ask="person" data-i18n="q_person"></button>
           </div>
           <div class="quick" id="quickInterview" hidden>
             <button type="button" data-ask="skip" data-i18n="q_skip"></button>
@@ -218,6 +229,16 @@
             <input type="checkbox" id="diaryInclude" checked>
             <span data-i18n="diaryInclude"></span>
           </label>
+
+          <div class="anonbox">
+            <label class="checkbox slim">
+              <input type="checkbox" id="anonymize" checked>
+              <span><b data-i18n="anonT"></b> <span data-i18n="anonDesc"></span></span>
+            </label>
+            <label class="label" for="hideWords" data-i18n="hideWordsL"></label>
+            <input id="hideWords" autocomplete="off" data-i18n-ph="hideWordsPh">
+            <div class="helper" data-i18n="hideWordsHelp"></div>
+          </div>
 
           <div class="records">
             <div class="recpane">
@@ -347,8 +368,20 @@
     </section>
   </div>
 
+  <!-- ─────────── People, infrastructure, law ─────────── -->
+  <section class="pillars">
+    <h2 data-i18n="pillarsH"></h2>
+    <p class="sub" data-i18n="pillarsSub"></p>
+    <div class="pillargrid">
+      <div class="pillar"><span class="picon">🤝</span><b data-i18n="pil1T"></b><p data-i18n="pil1"></p></div>
+      <div class="pillar"><span class="picon">🏛️</span><b data-i18n="pil2T"></b><p data-i18n="pil2"></p></div>
+      <div class="pillar"><span class="picon">⚖️</span><b data-i18n="pil3T"></b><p data-i18n="pil3"></p></div>
+      <div class="pillar ai"><span class="picon">🧩</span><b data-i18n="pil4T"></b><p data-i18n="pil4"></p></div>
+    </div>
+  </section>
+
   <!-- ─────────── What we don't do ─────────── -->
-  <section class="dont">
+  <section class="dont" id="dont">
     <div class="dont-in">
       <h2 data-i18n="dontH"></h2>
       <p class="sub" data-i18n="dontSub"></p>
@@ -358,6 +391,7 @@
         <li data-i18n="dont3"></li>
         <li data-i18n="dont4"></li>
         <li data-i18n="dont5"></li>
+        <li data-i18n="dont6"></li>
       </ul>
       <div class="paybox"><b data-i18n="dontPayH"></b> <span data-i18n="dontPay"></span></div>
     </div>

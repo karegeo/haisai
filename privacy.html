@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Haisai — Privacy [Hackathon demo · not a real service]</title>
+  <meta name="description" content="Hackathon demo, not a real service. How Haisai protects privacy: no accounts, nothing stored, nothing shared without consent.">
+  <meta name="theme-color" content="#1f5f7a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="privacy">
+<!-- Text: assets/i18n-pages.js. Header/footer: assets/shared.js. -->
+<div id="site-header"></div>
+
+<main id="main" class="page">
+  <header class="pagehead">
+    <h1 data-i18n="prH"></h1>
+    <p class="sub lead" data-i18n="prLead"></p>
+  </header>
+  <div class="notice ok" data-i18n-html="prWhyHtml"></div>
+
+  <h2 class="sech" data-i18n="prPromisesH"></h2>
+  <div class="promises">
+    <div class="promise"><span class="picon">🙈</span><b data-i18n="prom1T"></b><p data-i18n="prom1"></p></div>
+    <div class="promise"><span class="picon">🗑️</span><b data-i18n="prom2T"></b><p data-i18n="prom2"></p></div>
+    <div class="promise"><span class="picon">✋</span><b data-i18n="prom3T"></b><p data-i18n="prom3"></p></div>
+    <div class="promise"><span class="picon">🎭</span><b data-i18n="prom4T"></b><p data-i18n="prom4"></p></div>
+    <div class="promise"><span class="picon">🚫</span><b data-i18n="prom5T"></b><p data-i18n="prom5"></p></div>
+    <div class="promise"><span class="picon">🔍</span><b data-i18n="prom6T"></b><p data-i18n="prom6"></p></div>
+  </div>
+
+  <h2 class="sech" data-i18n="prFlowH"></h2>
+  <div class="contactgrid">
+    <section class="card">
+      <h3 class="cardh"><span data-i18n="prDemoT"></span> <span class="badge real" data-i18n="prDemoBadge"></span></h3>
+      <ul class="checklist" data-i18n-html="prDemoHtml"></ul>
+    </section>
+    <section class="card">
+      <h3 class="cardh"><span data-i18n="prRealT"></span> <span class="badge paid" data-i18n="prRealBadge"></span></h3>
+      <ul class="checklist" data-i18n-html="prRealHtml"></ul>
+    </section>
+  </div>
+
+  <h2 class="sech" data-i18n="prAnonH"></h2>
+  <ul class="wholist" data-i18n-html="prAnonHtml"></ul>
+
+  <h2 class="sech" data-i18n="prLimitsH"></h2>
+  <div class="notice warn" data-i18n-html="prLimitsHtml"></div>
+
+  <div class="prcta">
+    <a class="btn primary" href="index.html#start" data-keep-lang data-i18n="heroStart"></a>
+    <a class="btn secondary" href="https://github.com/karegeo/haisai" target="_blank" rel="noreferrer" data-i18n="prSource"></a>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/i18n-pages.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/shared.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>
