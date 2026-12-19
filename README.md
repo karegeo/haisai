@@ -25,6 +25,8 @@ Every page has the same header, a closing call-to-action block, a multi-column f
 | `assets/style.css` | Design. Colours and fonts are variables at the top |
 | `assets/i18n.js` | Text for the header, footer and main flow, in English, 日本語 and မြန်မာ |
 | `assets/i18n-pages.js` | Text for the partners, resources and contact pages |
+| `assets/i18n-en-simple.js` | Simple English (like Simple English Wikipedia) |
+| `assets/i18n-ja-easy.js` | やさしい日本語 (Easy Japanese for foreign residents) |
 | `assets/data.js` | Listings: real resources (`RESOURCES`), fictional partners (`PARTNERS`) and the sample case (`SAMPLE`) |
 | `assets/shared.js` | Header, footer, language switching, quick exit, toasts |
 | `assets/app.js` | Main flow: interview, record builder, diary, help and next-step cards |
@@ -44,9 +46,9 @@ The phone numbers, hours and addresses in `RESOURCES` were checked on 2026-12-19
 
 ## Languages
 
-The page opens in the browser's language if it is English, Japanese or Burmese, otherwise English. Force one with `?lang=ja` or `?lang=my`. Links between pages keep the chosen language.
+The page opens in the browser's language if it is English, Japanese or Burmese, otherwise English. Force one with `?lang=ja`, `?lang=my`, `?lang=en-simple` or `?lang=ja-easy`. Links between pages keep the chosen language.
 
-A key missing from one language falls back to English. The Japanese and Burmese text was machine-drafted, so a native speaker should check it.
+Simple English and やさしい日本語 are plain-language versions: short sentences, everyday words, and (for Japanese) few kanji, readings for official terms, and spaces between phrases. A key missing there falls back to normal English or Japanese; any other missing key falls back to English. The record for officials in step 3 always stays in standard Japanese. The Japanese and Burmese text was machine-drafted, so a native speaker should check it.
 
 ## Publish with GitHub Pages
 

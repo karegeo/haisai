@@ -1,9 +1,16 @@
 /* Haisai — interface text for the shared header/footer and the main page.
    Other pages add their own text in assets/i18n-pages.js with addStrings().
    Keys ending in "Html" may contain markup. A key missing from a language falls back to English.
+   Plain-language versions ("en-simple" = Simple English, "ja-easy" = やさしい日本語) live in
+   assets/i18n-en-simple.js and assets/i18n-ja-easy.js; a key missing there falls back to its base language.
    The Japanese and Burmese text was machine-drafted: have a native speaker check it. */
 
-const I18N = { en: {}, ja: {}, my: {} };
+const I18N = { en: {}, "en-simple": {}, ja: {}, "ja-easy": {}, my: {} };
+/* Plain-language variants and the language they fall back to. */
+const BASE_LANG = { "en-simple": "en", "ja-easy": "ja" };
+const baseLang = (lang) => BASE_LANG[lang] || lang;
+/* Plain versions of text in data.js, keyed by the original English text. */
+const PLAIN = {};
 function addStrings(dict) {
   for (const lang in dict) Object.assign((I18N[lang] ||= {}), dict[lang]);
 }

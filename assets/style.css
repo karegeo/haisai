@@ -308,9 +308,10 @@ html:lang(my) body{line-height:1.85}
 html:lang(my) .hero-h{font-size:32px;line-height:1.6}
 html:lang(my) .stage h2,html:lang(my) .dont h2,html:lang(my) .pillars h2,html:lang(my) .pagehead h1{font-size:22px;line-height:1.6}
 html:lang(my) .bubble,html:lang(my) .notice{line-height:1.85}
-html:lang(my) .top{flex-wrap:wrap;gap:8px 14px;padding-top:10px;padding-bottom:10px}
-html:lang(my) .nav{order:3;width:100%;margin:0;overflow-x:auto}
-html:lang(my) .topright{margin-left:auto}
+@media(max-width:1400px){html:lang(ja) .brandsub{display:none}}
+html:lang(my) .top,html[data-plain="ja-easy"] .top{flex-wrap:wrap;gap:8px 14px;padding-top:10px;padding-bottom:10px}
+html:lang(my) .nav,html[data-plain="ja-easy"] .nav{order:3;width:100%;margin:0;overflow-x:auto}
+html:lang(my) .topright,html[data-plain="ja-easy"] .topright{margin-left:auto}
 html:lang(my) .nav a{font-size:15px;padding:7px 9px}
 html:lang(ja) .hero-h{font-size:38px;line-height:1.4}
 html:lang(ja) .precta h2{font-size:42px;line-height:1.35}

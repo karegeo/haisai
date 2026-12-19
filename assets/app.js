@@ -15,7 +15,7 @@ const val = (id) => $(id).value.trim();
 const JA = (key) => I18N.ja[key] ?? I18N.en[key];
 const LOCALES = { en: "en-GB", ja: "ja-JP", my: "my-MM" };
 const fmtTime = (d, lang = HAISAI.lang) =>
-  new Intl.DateTimeFormat(LOCALES[lang] || "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Tokyo" }).format(d);
+  new Intl.DateTimeFormat(LOCALES[baseLang(lang)] || "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Tokyo" }).format(d);
 const looksJapanese = (s) => /[\u3040-\u30ff]/.test(s); // contains kana
 
 /* ───────── Navigation ───────── */
@@ -61,10 +61,10 @@ $("anon").addEventListener("change", () => {
   if (nick) $("nickname").focus();
 });
 
-const workerName = (lang) => ($("anon").value === "nick" && val("nickname")) || I18N[lang].anonymous;
+const workerName = (lang) => ($("anon").value === "nick" && val("nickname")) || tr(lang, "anonymous");
 
 function loadSample() {
-  const lang = SAMPLE.own[HAISAI.lang] ? HAISAI.lang : "en";
+  const lang = SAMPLE.own[HAISAI.lang] ? HAISAI.lang : SAMPLE.own[baseLang(HAISAI.lang)] ? baseLang(HAISAI.lang) : "en";
   setIssue(SAMPLE.issue);
   $("freq").value = SAMPLE.freq;
   for (const [field, text] of Object.entries(SAMPLE.own[lang])) $(field).value = text;
@@ -170,7 +170,7 @@ function hideList() {
 }
 
 function anonymize(text, lang) {
-  const L = (k) => I18N[lang][k] ?? I18N.en[k];
+  const L = (k) => tr(lang, k);
   const words = hideList();
   const letters = new Map(hideList().slice().sort().map((w, i) => [w, String.fromCharCode(65 + (i % 26))]));
   for (const w of words) {
@@ -182,7 +182,7 @@ function anonymize(text, lang) {
 }
 
 function buildRecord(lang) {
-  const L = (k) => I18N[lang][k] ?? I18N.en[k];
+  const L = (k) => tr(lang, k);
   const anon = $("anonymize").checked;
   let untranslated = false;
   // Value of a field for the record in `lang`. For Japanese, use the checked sample
@@ -258,7 +258,7 @@ function renderHelp() {
 function renderPlan() {
   const L = HAISAI.lang;
   const hotline = byId("labour", "hotline");
-  const line = hotline.phones.find((p) => p.lang === L) || hotline.phones[1];
+  const line = hotline.phones.find((p) => p.lang === baseLang(L)) || hotline.phones[1];
   const items = [
     fill(t("plan_call"), { name: pick(hotline.name, L), phone: `${line.phone} (${pick(line.label, L)})`, hours: pick(hotline.hours, L) }),
     fill(t("plan_visit"), { phone: byId("labour", "oita").phone }),
