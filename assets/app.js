@@ -1,139 +1,246 @@
 /* Haisai demo logic — client-side only. Nothing is sent or stored.
-   Stage navigation: go(n). Guide replies: ask(q). */
+   Text comes from assets/i18n.js through t(key). */
 
-let current = 0,
-  issue = "Overtime & overwork";
-const stages = [...document.querySelectorAll(".stage")],
-  items = [...document.querySelectorAll("#stepList li")];
-document.querySelectorAll(".choice").forEach(
-  (b) =>
-    (b.onclick = () => {
-      document.querySelectorAll(".choice").forEach((x) => x.classList.remove("selected"));
-      b.classList.add("selected");
-      issue = b.dataset.issue;
-    }),
-);
-function go(n) {
-  if (n === 2) {
-    let s = document.getElementById("story").value.trim();
-    if (!s) {
-      toast("Add a short description, or enter “Prefer not to say.”");
-      return;
-    }
-    document.getElementById("issueOut").textContent = issue;
-    document.getElementById("freqOut").textContent = document.getElementById("freq").value;
-    document.getElementById("whenOut").textContent =
-      document.getElementById("when").value || "Not provided";
-    document.getElementById("evidenceOut").textContent =
-      document.getElementById("evidence").value || "Not provided";
-    document.getElementById("summary").value =
-      `Concern: ${issue}\nTime period: ${document.getElementById("when").value || "Not provided"}\nLocation: ${document.getElementById("where").value || "Not provided"}\nFrequency: ${document.getElementById("freq").value}\n\nWorker’s account (please review):\n${s}\n\nRecords the worker may have: ${document.getElementById("evidence").value || "Not provided"}\n\nQuestions / details to clarify:\n• What dates and times can be confirmed?\n• What information is still uncertain?\n• What support route does the worker prefer?`;
+const state = {
+  lang: "en",
+  issue: "overtime", // "overtime" | "harassment"
+  stage: 0,
+  partnerReady: false,
+  sent: false,
+  optionsShown: false,
+};
+
+const $ = (id) => document.getElementById(id);
+const $$ = (sel) => [...document.querySelectorAll(sel)];
+const t = (key) => I18N[state.lang]?.[key] ?? I18N.en[key] ?? key;
+const val = (id) => $(id).value.trim();
+const orNone = (v) => v || t("notProvided");
+const stages = $$(".stage");
+const steps = $$("#stepList li");
+
+/* ───────── Language ───────── */
+
+function applyLang(lang) {
+  if (!I18N[lang]) return;
+  state.lang = lang;
+  document.documentElement.lang = lang;
+  document.title = t("pageTitle");
+  $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $$("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
+  $$("[data-i18n-ph]").forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
+  $$("[data-i18n-title]").forEach((el) => (el.title = t(el.dataset.i18nTitle)));
+  $$(".langsel").forEach((s) => (s.value = lang));
+  $$(".langnote").forEach((n) => (n.hidden = true));
+  renderDynamic();
+}
+
+function onLangChange(e) {
+  const v = e.target.value;
+  if (v === "other") {
+    // Keep the current interface language; explain what is available instead.
+    $$(".langnote").forEach((n) => (n.hidden = false));
+    $$(".langsel").forEach((s) => (s.value = s.querySelector('option[value="other"]') ? "other" : state.lang));
+    return;
   }
-  current = n;
-  stages.forEach((x, i) => x.classList.toggle("show", i === n));
-  items.forEach((x, i) => {
-    x.classList.toggle("active", i === n);
-    x.classList.toggle("done", i < n);
+  applyLang(v);
+}
+
+/* Re-render text that JavaScript generated, so it follows a language switch.
+   Textareas the worker may have edited (draft and form) are left untouched. */
+function renderDynamic() {
+  $("issueOut").textContent = t("issue_" + state.issue);
+  $("freqOut").textContent = t("freq_" + $("freq").value);
+  $("whenOut").textContent = orNone(val("when"));
+  $("evidenceOut").textContent = orNone(val("evidence"));
+  $("routeIssue").textContent = t("issue_" + state.issue);
+  $("routeTarget").textContent = t("recip_" + state.issue);
+  $("partnerStatus").innerHTML = t(state.partnerReady ? "readyHtml" : "previewHtml");
+  if (state.sent) $("sentState").innerHTML = t("sentHtml").replace("{dest}", t("dest_" + state.issue));
+  if (state.optionsShown) $("nextOptions").innerHTML = t(state.issue === "harassment" ? "optsHarassmentHtml" : "optsOvertimeHtml");
+}
+
+/* ───────── Navigation ───────── */
+
+function go(n) {
+  if (n === 2 && state.stage < 2) {
+    if (!val("story")) return toast(t("t_story"));
+    $("summary").value = buildDraft();
+  }
+  state.stage = n;
+  stages.forEach((s, i) => s.classList.toggle("show", i === n));
+  steps.forEach((li, i) => {
+    li.classList.toggle("active", i === n);
+    li.classList.toggle("done", i < n);
+    li.querySelector("button").disabled = i >= n; // you can jump back, not ahead
   });
+  renderDynamic();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+/* ───────── Issue choice, nickname ───────── */
+
+$$(".choice").forEach((b) =>
+  b.addEventListener("click", () => {
+    $$(".choice").forEach((x) => {
+      x.classList.remove("selected");
+      x.setAttribute("aria-checked", "false");
+    });
+    b.classList.add("selected");
+    b.setAttribute("aria-checked", "true");
+    state.issue = b.dataset.issue;
+  })
+);
+
+$("anon").addEventListener("change", () => {
+  const nick = $("anon").value === "nick";
+  $("nicknameWrap").hidden = !nick;
+  if (nick) $("nickname").focus();
+});
+
+const workerName = () => ($("anon").value === "nick" && val("nickname")) || t("anonymous");
+
+/* ───────── Drafts ───────── */
+
+function buildDraft() {
+  return [
+    `${t("d_name")}: ${workerName()}`,
+    `${t("d_concern")}: ${t("issue_" + state.issue)}`,
+    `${t("d_period")}: ${orNone(val("when"))}`,
+    `${t("d_location")}: ${orNone(val("where"))}`,
+    `${t("d_frequency")}: ${t("freq_" + $("freq").value)}`,
+    "",
+    `${t("d_account")}:`,
+    val("story"),
+    "",
+    `${t("d_records")}: ${orNone(val("evidence"))}`,
+    "",
+    `${t("d_clarify")}:`,
+    `• ${t("d_q1")}`,
+    `• ${t("d_q2")}`,
+    `• ${t("d_q3")}`,
+  ].join("\n");
+}
+
+function buildForm() {
+  const partner = $("partner").selectedOptions[0].textContent;
+  const pref = $("anon").value === "nick" ? t("f_prefNick") : t("f_prefAnon");
+  // The draft already lists concern, period, place and frequency, so the form adds only
+  // the recipient and the worker's preference around it.
+  return [
+    `${t("f_to")}: ${partner} ${t("f_first")}`,
+    `${t("f_pref")}: ${pref}`,
+    "",
+    $("summary").value,
+    "",
+    t("f_closing"),
+  ].join("\n");
+}
+
+/* ───────── Guide chat (scripted, not a live AI) ───────── */
+
 function addBubble(text, who = "bot") {
-  let b = document.createElement("div");
+  const b = document.createElement("div");
   b.className = "bubble " + who;
-  b.textContent = text;
-  let c = document.getElementById("chatbody");
-  c.appendChild(b);
+  // Turn URLs into links without using innerHTML on the text.
+  text.split(/(https?:\/\/\S+)/).forEach((part, i) => {
+    if (i % 2) {
+      const a = document.createElement("a");
+      a.href = part;
+      a.target = "_blank";
+      a.rel = "noreferrer";
+      a.textContent = part;
+      b.append(a);
+    } else b.append(part);
+  });
+  const c = $("chatbody");
+  c.append(b);
   c.scrollTop = c.scrollHeight;
 }
 
-function ask(q) {
-  addBubble(q, "user");
-  let harassment = issue.toLowerCase().includes("harass");
-  let answer = "";
-  if (q.includes("write down"))
-    answer = harassment
-      ? "For each incident, note the approximate date/time, place, what was said or done in your own words, whether it happened before, anyone who witnessed it (only if safe to record), impact, and any messages or notes you already have. Keep facts separate from your interpretation."
-      : "For each workday, note scheduled and actual start/end times, breaks, days off, how hours were recorded, and whether overtime pay is a concern. Existing schedules, clock records, payslips, and messages may help you explain the timeline.";
-  else if (q.includes("support options"))
-    answer =
-      "Common routes include a general labor consultation service, a labor authority consultation, a qualified lawyer, or an independent support organization. Which route fits depends on the details. You can first ask a public consultation service what options apply. See the official MHLW foreign-worker consultation directory: https://www.check-roudou.mhlw.go.jp/soudan/foreigner_eng.html";
-  else if (q.includes("consultation note"))
-    answer =
-      "I can prepare a draft with: (1) what happened and when, (2) what records you may have, (3) what is still unclear, and (4) what you want to ask. Share a short account below, then select “Prepare my case.” Review and edit everything before sharing.";
-  else if (q.includes("Language"))
-    answer =
-      "You can ask a support provider which languages and interpreter arrangements are available before sharing details. MHLW lists foreign-language worker consultation channels here: https://www.check-roudou.mhlw.go.jp/soudan/foreigner_eng.html. Availability and hours can change, so confirm on the official page.";
-  else
-    answer =
-      "I can help organize your account and explain general routes. I cannot tell you whether your employer broke the law or recommend a legal strategy for your specific case. Try one of the prompts, or describe the event below and I can help prepare a factual draft.";
-  setTimeout(() => addBubble(answer), 250);
+const ANSWERS = {
+  write: () => t(state.issue === "harassment" ? "a_writeHarassment" : "a_writeOvertime"),
+  options: () => t("a_options"),
+  note: () => t("a_note"),
+  lang: () => t("a_lang"),
+};
+const QUESTIONS = { write: "q_write", options: "q_options", note: "q_noteFull", lang: "q_langFull" };
+
+// Very small keyword matcher so typed questions can reach the same scripted answers.
+const KEYWORDS = {
+  write: /write|record|note down|evidence|記録|メモ|証拠|မှတ်/i,
+  options: /option|help|where|who|support|route|相談|窓口|どこ|ရွေးချယ်|အကူအညီ/i,
+  note: /consultation note|draft|prepare|下書き|準備|မူကြမ်း|ပြင်ဆင်/i,
+  lang: /language|interpret|translat|言語|通訳|翻訳|ဘာသာ|စကားပြန်/i,
+};
+
+function reply(key) {
+  setTimeout(() => addBubble(key ? ANSWERS[key]() : t("a_default")), 300);
 }
 
+$$("[data-ask]").forEach((b) =>
+  b.addEventListener("click", () => {
+    addBubble(t(QUESTIONS[b.dataset.ask]), "user");
+    reply(b.dataset.ask);
+  })
+);
+
 function sendChat() {
-  let i = document.getElementById("chatInput"),
-    q = i.value.trim();
+  const q = val("chatInput");
   if (!q) return;
-  i.value = "";
-  ask(q);
+  $("chatInput").value = "";
+  addBubble(q, "user");
+  const order = ["lang", "note", "write", "options"]; // most specific first
+  reply(order.find((k) => KEYWORDS[k].test(q)));
 }
+
+/* ───────── Review & approval ───────── */
+
 function requestReview() {
-  if (!document.getElementById("sharePartner").checked) {
-    toast("Choose whether to share with the support partner first.");
-    return;
-  }
-  let target = document.getElementById("partner").value;
-  document.getElementById("routeIssue").textContent = issue;
-  document.getElementById("routeTarget").textContent = issue.toLowerCase().includes("harass")
-    ? "General labor consultation / harassment support"
-    : "Labor standards consultation (hours and wages)";
-  document.getElementById("finalForm").value =
-    `To: ${target} (first review only)\nIssue: ${issue}\nWorker preference: anonymous initial consultation\nApproximate period: ${document.getElementById("when").value || "Not provided"}\nWorkplace/location: ${document.getElementById("where").value || "Not provided"}\nFrequency: ${document.getElementById("freq").value}\n\nWorker’s account (review and edit):\n${document.getElementById("summary").value}\n\nPlease help me understand the appropriate consultation route, language support, and what information is needed. Do not contact my employer without my separate informed approval.`;
-  document.getElementById("partnerStatus").innerHTML =
-    "<strong>Ready for partner review.</strong> In the real service, the named group would review this draft with you. This demo stores it only in this page; nothing was transmitted.";
+  if (!$("sharePartner").checked) return toast(t("t_share"));
+  $("finalForm").value = buildForm();
+  state.partnerReady = true;
   go(4);
 }
 
 function approveForm() {
-  if (!document.getElementById("approveConsent").checked) {
-    toast("Review the final form and check approval before proceeding.");
-    return;
-  }
-  let dest = document.getElementById("routeIssue").textContent.toLowerCase().includes("harass")
-    ? "MHLW General Labor Consultation Corner / local labor bureau"
-    : "Labor Standards Inspection Office consultation / Working Conditions Hotline";
-  let el = document.getElementById("sentState");
-  el.style.display = "block";
-  el.innerHTML = `<strong>Demo submission preview complete.</strong> In a live product, this would be sent only through a verified official channel after partner validation. No actual transmission occurred here. Proposed channel: ${dest}. The authority, not the AI, determines what action is appropriate.`;
-  toast("Approval recorded in demo. No information was transmitted.");
+  if (!$("approveConsent").checked) return toast(t("t_approve"));
+  state.sent = true;
+  $("sentState").hidden = false;
+  renderDynamic();
+  toast(t("t_approved"));
 }
 
 function cancelAndGuide() {
-  let el = document.getElementById("nextOptions");
-  el.style.display = "block";
-  if (issue.toLowerCase().includes("harass"))
-    el.innerHTML =
-      '<strong>You can pause and seek information first.</strong><br>• Contact a General Labor Consultation Corner or local labor bureau; multilingual consultation information is available.<br>• Keep a private incident log: dates, words/actions, witnesses if safe, and records.<br>• MHLW guidance says employers must take measures concerning power harassment and prohibits disadvantageous treatment for consultation.<br><a href="https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html" target="_blank" rel="noreferrer">Official multilingual labor consultation information</a> · <a href="https://www.no-harassment.mhlw.go.jp/foreign_workers/foreign_workers_en/1power/" target="_blank" rel="noreferrer">MHLW power-harassment guidance</a>';
-  else
-    el.innerHTML =
-      '<strong>You can pause and seek information first.</strong><br>• Keep your own record of start/end times, breaks, days off, clock records, payslips, and messages.<br>• For advice about working conditions, use a foreign-language worker consultation service or Working Conditions Hotline.<br>• Anonymous information to labor standards authorities is possible in some channels, but an anonymous tip may not secure an individual remedy or follow-up. Ask the office which route fits your goal.<br><a href="https://www.check-roudou.mhlw.go.jp/soudan/foreigner_eng.html" target="_blank" rel="noreferrer">MHLW foreign-worker consultation directory</a> · <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/kijyungaiyou/kijyungaiyou06.html" target="_blank" rel="noreferrer">MHLW labor standards consultation channels</a> · <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/mail_madoguchi.html" target="_blank" rel="noreferrer">Labor-standards information email channel</a>';
-  el.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-function toast(t) {
-  let x = document.getElementById("toast");
-  x.textContent = t;
-  x.classList.add("on");
-  setTimeout(() => x.classList.remove("on"), 2600);
+  state.optionsShown = true;
+  $("nextOptions").hidden = false;
+  renderDynamic();
+  $("nextOptions").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function resetDemo() {
-  ["when", "where", "story", "evidence", "summary"].forEach(
-    (id) => (document.getElementById(id).value = ""),
-  );
-  document.getElementById("approveConsent").checked = false;
-  document.getElementById("sharePartner").checked = false;
+  ["when", "where", "story", "evidence", "summary", "finalForm", "nickname", "chatInput"].forEach((id) => ($(id).value = ""));
+  ["approveConsent", "sharePartner"].forEach((id) => ($(id).checked = false));
+  $("anon").value = "anon";
+  $("nicknameWrap").hidden = true;
+  $("freq").value = "repeated";
+  $("partner").selectedIndex = 0;
+  $("sentState").hidden = true;
+  $("nextOptions").hidden = true;
+  Object.assign(state, { partnerReady: false, sent: false, optionsShown: false });
+  $$("#chatbody .bubble").slice(1).forEach((b) => b.remove());
   go(0);
-  toast("Demo data cleared.");
+  toast(t("t_cleared"));
+}
+
+/* ───────── Small helpers ───────── */
+
+let toastTimer;
+function toast(msg) {
+  const x = $("toast");
+  x.textContent = msg;
+  x.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => x.classList.remove("on"), 2800);
 }
 
 /* Leave quickly: replace this page in history and go somewhere neutral. */
@@ -143,3 +250,13 @@ function quickExit() {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && e.shiftKey) quickExit();
 });
+
+/* ───────── Start ───────── */
+
+$$(".langsel").forEach((s) => s.addEventListener("change", onLangChange));
+$$(".steplink").forEach((b) => b.addEventListener("click", () => go(+b.dataset.go)));
+$("freq").addEventListener("change", renderDynamic);
+
+const urlLang = new URLSearchParams(location.search).get("lang");
+const browserLang = (navigator.language || "en").slice(0, 2);
+applyLang(I18N[urlLang] ? urlLang : I18N[browserLang] ? browserLang : "en");

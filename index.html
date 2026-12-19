@@ -10,41 +10,54 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<!--
+  All visible text lives in assets/i18n.js (English, 日本語, မြန်မာ).
+  Elements with data-i18n / data-i18n-html / data-i18n-ph get their text from there,
+  so edit the wording in i18n.js. The English below is only a fallback if JavaScript is off.
+-->
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="top">
   <div class="brand">
     <svg class="brandmark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="11" fill="#f3c9a8"/><path d="M6 40c6.5 0 6.5-4 13-4s6.5 4 13 4 6.5-4 13-4 6.5 4 13 4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
     <span class="brandname">Haisai</span>
-    <span class="brandsub">はいさい · Worker support in Japan</span>
+    <span class="brandsub" data-i18n="brandsub">はいさい · Worker support in Japan</span>
   </div>
   <div class="topright">
-    <span class="privacy">Private by default · You decide what is shared</span>
-    <button class="exit" type="button" onclick="quickExit()" title="Leave this page immediately">Leave quickly ✕</button>
+    <span class="privacy" data-i18n="privacy">Private by default · You decide what is shared</span>
+    <label class="langpick">
+      <span class="sr" data-i18n="prefLang">Preferred language</span>
+      <select class="langsel" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="my">မြန်မာ</option>
+      </select>
+    </label>
+    <button class="exit" type="button" onclick="quickExit()" data-i18n="exit" data-i18n-title="exitTitle" title="Leave this page immediately (Shift+Esc)">Leave quickly ✕</button>
   </div>
 </header>
 
 <main class="layout" id="main">
   <aside class="side">
-    <div class="eyebrow">Worker support</div>
-    <h1>You don't have to work this out alone.</h1>
-    <p>Organize a workplace concern, prepare a clear record in your own words, and choose whether to seek human support. Go at your own pace.</p>
+    <div class="eyebrow" data-i18n="eyebrow">Worker support</div>
+    <h1 data-i18n="h1">You don't have to work this out alone.</h1>
+    <p data-i18n="sideP">Organize a workplace concern, prepare a clear record in your own words, and choose whether to seek human support. Go at your own pace.</p>
 
     <ol class="steps" id="stepList">
-      <li class="active"><span class="num">1</span> Consultation</li>
-      <li><span class="num">2</span> AI intake</li>
-      <li><span class="num">3</span> Case preparation</li>
-      <li><span class="num">4</span> Community review</li>
-      <li><span class="num">5</span> Approve &amp; next steps</li>
+      <li class="active"><button type="button" class="steplink" data-go="0"><span class="num">1</span> <span data-i18n="step1">Consultation</span></button></li>
+      <li><button type="button" class="steplink" data-go="1" disabled><span class="num">2</span> <span data-i18n="step2">AI intake</span></button></li>
+      <li><button type="button" class="steplink" data-go="2" disabled><span class="num">3</span> <span data-i18n="step3">Case preparation</span></button></li>
+      <li><button type="button" class="steplink" data-go="3" disabled><span class="num">4</span> <span data-i18n="step4">Community review</span></button></li>
+      <li><button type="button" class="steplink" data-go="4" disabled><span class="num">5</span> <span data-i18n="step5">Approve &amp; next steps</span></button></li>
     </ol>
 
     <div class="urgent">
-      <strong>In danger right now?</strong>
-      Call <a href="tel:110">110</a> (police) or <a href="tel:119">119</a> (fire &amp; ambulance). These work from any phone in Japan.
+      <strong data-i18n="urgentTitle">In danger right now?</strong>
+      <span data-i18n-html="urgentHtml">Call <a href="tel:110">110</a> (police) or <a href="tel:119">119</a> (fire &amp; ambulance). These work from any phone in Japan.</span>
     </div>
 
-    <div class="sidefoot">This demo uses fictional information. No report is sent and nothing is saved.</div>
+    <div class="sidefoot" data-i18n="sidefoot">This demo uses fictional information. No report is sent and nothing is saved.</div>
   </aside>
 
   <section class="content">
@@ -55,49 +68,55 @@
         <div class="stagehead">
           <div class="stepno">1</div>
           <div>
-            <h2>What would you like support with?</h2>
-            <p class="sub">Start with the issue that feels closest. You can change it later.</p>
+            <h2 data-i18n="s0h">What would you like support with?</h2>
+            <p class="sub" data-i18n="s0sub">Start with the issue that feels closest. You can change it later.</p>
           </div>
         </div>
 
-        <div class="notice">
-          <strong>Your choice, your pace.</strong> You can begin without your name or employer details. This is not an emergency service or legal advice.
-        </div>
+        <div class="notice" data-i18n-html="s0noticeHtml"><strong>Your choice, your pace.</strong> You can begin without your name or employer details. This is not an emergency service or legal advice.</div>
 
-        <span class="label">Choose a concern</span>
-        <div class="choices">
-          <button class="choice selected" type="button" data-issue="Overtime & overwork">
-            <b><span class="ico" aria-hidden="true">⏱</span> Overtime &amp; overwork</b>
-            <span>Long hours, unpaid overtime, insufficient rest</span>
+        <span class="label" data-i18n="chooseConcern">Choose a concern</span>
+        <div class="choices" role="radiogroup">
+          <button class="choice selected" type="button" role="radio" aria-checked="true" data-issue="overtime">
+            <b><span class="ico" aria-hidden="true">⏱</span> <span data-i18n="issue_overtime">Overtime &amp; overwork</span></b>
+            <small class="desc" data-i18n="issue_overtimeDesc">Long hours, unpaid overtime, insufficient rest</small>
           </button>
-          <button class="choice" type="button" data-issue="Workplace harassment">
-            <b><span class="ico" aria-hidden="true">🛡</span> Workplace harassment</b>
-            <span>Repeated conduct, intimidation, exclusion</span>
+          <button class="choice" type="button" role="radio" aria-checked="false" data-issue="harassment">
+            <b><span class="ico" aria-hidden="true">🛡</span> <span data-i18n="issue_harassment">Workplace harassment</span></b>
+            <small class="desc" data-i18n="issue_harassmentDesc">Repeated conduct, intimidation, exclusion</small>
           </button>
         </div>
 
         <div class="row">
           <div>
-            <label class="label" for="lang">Preferred language</label>
-            <select id="lang">
-              <option>English</option>
-              <option>日本語</option>
-              <option>မြန်မာဘာသာ</option>
-              <option>Other</option>
+            <label class="label" for="lang" data-i18n="prefLang">Preferred language</label>
+            <select id="lang" class="langsel">
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
+              <option value="my">မြန်မာဘာသာ</option>
+              <option value="other" data-i18n="langOther">Other</option>
             </select>
           </div>
           <div>
-            <label class="label" for="anon">How would you like to begin?</label>
+            <label class="label" for="anon" data-i18n="howBegin">How would you like to begin?</label>
             <select id="anon">
-              <option>Anonymous — no name</option>
-              <option>Use a nickname</option>
+              <option value="anon" data-i18n="anonOpt">Anonymous — no name</option>
+              <option value="nick" data-i18n="nickOpt">Use a nickname</option>
             </select>
           </div>
         </div>
 
+        <div class="notice langnote" hidden data-i18n-html="langOtherHtml"></div>
+
+        <div id="nicknameWrap" hidden>
+          <label class="label" for="nickname" data-i18n="nicknameL">Nickname</label>
+          <input id="nickname" autocomplete="off" data-i18n-ph="nicknamePh" placeholder="e.g. Mai">
+          <div class="helper" data-i18n="nicknameHelp">It doesn't need to be your real name. It is only used in your draft.</div>
+        </div>
+
         <div class="actions">
-          <span class="helper">No account required</span>
-          <button class="btn primary" type="button" onclick="go(1)">Continue to intake →</button>
+          <span class="helper" data-i18n="noAccount">No account required</span>
+          <button class="btn primary" type="button" onclick="go(1)" data-i18n="continue">Continue to intake →</button>
         </div>
       </div>
     </div>
@@ -108,75 +127,75 @@
         <div class="stagehead">
           <div class="stepno">2</div>
           <div>
-            <h2>Talk it through with the guide</h2>
-            <p class="sub">Ask about what to record, possible support pathways, or prepare a consultation note.</p>
+            <h2 data-i18n="s1h">Talk it through with the guide</h2>
+            <p class="sub" data-i18n="s1sub">Ask about what to record, possible support pathways, or prepare a consultation note.</p>
           </div>
         </div>
 
-        <div class="notice">
-          <strong>General information and preparation only.</strong> The guide can explain common pathways and organize your account. It cannot determine your legal rights or give advice on your specific case. A qualified professional can assess that.
-        </div>
+        <div class="notice" data-i18n-html="s1noticeHtml"><strong>General information and preparation only.</strong> The guide can explain common pathways and organize your account. It cannot determine your legal rights or give advice on your specific case. A qualified professional can assess that.</div>
 
         <div class="row">
           <div>
-            <label class="label" for="lang2">Chat language</label>
-            <select id="lang2">
-              <option>English</option>
-              <option>日本語</option>
-              <option>မြန်မာဘာသာ</option>
-              <option>Other / request an interpreter</option>
+            <label class="label" for="lang2" data-i18n="chatLang">Chat language</label>
+            <select id="lang2" class="langsel">
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
+              <option value="my">မြန်မာဘာသာ</option>
+              <option value="other" data-i18n="langOther">Other</option>
             </select>
           </div>
           <div>
-            <label class="label" for="freq">How often?</label>
+            <label class="label" for="freq" data-i18n="freqL">How often?</label>
             <select id="freq">
-              <option>Once</option>
-              <option selected>Repeatedly</option>
-              <option>Ongoing</option>
-              <option>Not sure</option>
+              <option value="once" data-i18n="freq_once">Once</option>
+              <option value="repeated" data-i18n="freq_repeated" selected>Repeatedly</option>
+              <option value="ongoing" data-i18n="freq_ongoing">Ongoing</option>
+              <option value="unsure" data-i18n="freq_unsure">Not sure</option>
             </select>
           </div>
         </div>
 
-        <div class="chat" aria-label="Worker support chat">
+        <div class="notice langnote" hidden data-i18n-html="langOtherHtml"></div>
+
+        <div class="chat">
           <div class="chatbar">
-            <span>Haisai guide <span class="online">● Private demo</span></span>
-            <span class="chatbar-note">Guided responses</span>
+            <span><span data-i18n="guideName">Haisai guide</span> <span class="online" data-i18n="privateDemo">● Private demo</span></span>
+            <span class="chatbar-note" data-i18n="guided">Guided responses</span>
           </div>
           <div class="chatbody" id="chatbody" aria-live="polite">
-            <div class="bubble bot">Hi. I can help you organize what happened, explain general support routes, and prepare questions or a draft note. You can skip anything. Please avoid names and identifying details in this demo. What would you like help with?</div>
+            <div class="bubble bot" data-i18n="botHello">Hi. I can help you organize what happened, explain general support routes, and prepare questions or a draft note. You can skip anything. Please avoid names and identifying details in this demo. What would you like help with?</div>
           </div>
         </div>
 
         <div class="quick">
-          <button type="button" onclick="ask('What should I write down?')">What should I write down?</button>
-          <button type="button" onclick="ask('What are my support options?')">What are my support options?</button>
-          <button type="button" onclick="ask('Help me prepare a consultation note')">Prepare a consultation note</button>
-          <button type="button" onclick="ask('I need language or interpreter support')">Language support</button>
+          <button type="button" data-ask="write" data-i18n="q_write">What should I write down?</button>
+          <button type="button" data-ask="options" data-i18n="q_options">What are my support options?</button>
+          <button type="button" data-ask="note" data-i18n="q_note">Prepare a consultation note</button>
+          <button type="button" data-ask="lang" data-i18n="q_lang">Language support</button>
         </div>
 
-        <div class="chatcompose">
-          <input id="chatInput" placeholder="Type a question or describe what happened…" onkeydown="if(event.key==='Enter')sendChat()" aria-label="Message to the guide">
-          <button class="btn primary" type="button" onclick="sendChat()">Send</button>
-        </div>
-        <div class="source-note">Demo responses use guided pathways and official resource links. They are not individualized legal advice.</div>
+        <form class="chatcompose" onsubmit="event.preventDefault();sendChat()">
+          <input id="chatInput" autocomplete="off" data-i18n-ph="chatPh" placeholder="Type a question or describe what happened…" aria-label="Message">
+          <button class="btn primary" type="submit" data-i18n="send">Send</button>
+        </form>
+        <div class="source-note" data-i18n="sourceNote">Demo responses use guided pathways and official resource links. They are not individualized legal advice.</div>
 
-        <label class="label" for="when">When did this happen? <span class="opt">(approximate is okay)</span></label>
-        <input id="when" placeholder="e.g. Most weekdays in November">
+        <label class="label" for="when"><span data-i18n="whenL">When did this happen?</span> <span class="opt" data-i18n="approx">(approximate is okay)</span></label>
+        <input id="when" data-i18n-ph="whenPh" placeholder="e.g. Most weekdays in November">
 
-        <label class="label" for="where">Where did it happen? <span class="opt">(optional)</span></label>
-        <input id="where" placeholder="e.g. Restaurant kitchen">
+        <label class="label" for="where"><span data-i18n="whereL">Where did it happen?</span> <span class="opt" data-i18n="optional">(optional)</span></label>
+        <input id="where" data-i18n-ph="wherePh" placeholder="e.g. Restaurant kitchen">
 
-        <label class="label" for="story">Your account, in your own words</label>
-        <textarea id="story" placeholder="Share the facts you want included in your private draft. For overtime, include approximate start/end times. For harassment, describe words/actions and when they happened."></textarea>
-        <div class="helper">This is used to prepare your editable case draft in the next step. Avoid names unless you choose to add them.</div>
+        <label class="label" for="story" data-i18n="storyL">Your account, in your own words</label>
+        <textarea id="story" data-i18n-ph="storyPh"></textarea>
+        <div class="helper" data-i18n="storyHelp">This is used to prepare your editable case draft in the next step. Avoid names unless you choose to add them.</div>
 
-        <label class="label" for="evidence">What records might you have? <span class="opt">(optional)</span></label>
-        <input id="evidence" placeholder="e.g. shift schedule, clock records, messages, payslips, personal notes">
+        <label class="label" for="evidence"><span data-i18n="evidenceL">What records might you have?</span> <span class="opt" data-i18n="optional">(optional)</span></label>
+        <input id="evidence" data-i18n-ph="evidencePh" placeholder="e.g. shift schedule, clock records, messages, payslips, personal notes">
 
         <div class="actions">
-          <button class="btn secondary" type="button" onclick="go(0)">← Back</button>
-          <button class="btn primary" type="button" onclick="go(2)">Prepare my case →</button>
+          <button class="btn secondary" type="button" onclick="go(0)" data-i18n="back">← Back</button>
+          <button class="btn primary" type="button" onclick="go(2)" data-i18n="prepare">Prepare my case →</button>
         </div>
       </div>
     </div>
@@ -187,26 +206,26 @@
         <div class="stagehead">
           <div class="stepno">3</div>
           <div>
-            <h2>Your confidential case draft</h2>
-            <p class="sub">Review and correct this before using it. Nothing is shared with anyone.</p>
+            <h2 data-i18n="s2h">Your confidential case draft</h2>
+            <p class="sub" data-i18n="s2sub">Review and correct this before using it. Nothing is shared with anyone.</p>
           </div>
         </div>
 
         <div class="casegrid">
-          <div class="mini"><small>Concern</small><b id="issueOut"></b></div>
-          <div class="mini"><small>Frequency</small><b id="freqOut"></b></div>
-          <div class="mini"><small>Time period</small><b id="whenOut"></b></div>
-          <div class="mini"><small>Possible records</small><b id="evidenceOut"></b></div>
+          <div class="mini"><small data-i18n="concern">Concern</small><b id="issueOut"></b></div>
+          <div class="mini"><small data-i18n="frequency">Frequency</small><b id="freqOut"></b></div>
+          <div class="mini"><small data-i18n="period">Time period</small><b id="whenOut"></b></div>
+          <div class="mini"><small data-i18n="records">Possible records</small><b id="evidenceOut"></b></div>
         </div>
 
-        <label class="label" for="summary">Draft chronology and notes</label>
-        <textarea id="summary" style="min-height:170px"></textarea>
+        <label class="label" for="summary" data-i18n="draftL">Draft chronology and notes</label>
+        <textarea id="summary" style="min-height:190px"></textarea>
 
-        <div class="notice">Check that this reflects your experience accurately. Separate what you directly observed from what you think it may mean.</div>
+        <div class="notice" data-i18n="s2notice">Check that this reflects your experience accurately. Separate what you directly observed from what you think it may mean.</div>
 
         <div class="actions">
-          <button class="btn secondary" type="button" onclick="go(1)">← Edit answers</button>
-          <button class="btn primary" type="button" onclick="go(3)">Request independent review →</button>
+          <button class="btn secondary" type="button" onclick="go(1)" data-i18n="editAnswers">← Edit answers</button>
+          <button class="btn primary" type="button" onclick="go(3)" data-i18n="requestReview">Request independent review →</button>
         </div>
       </div>
     </div>
@@ -217,39 +236,39 @@
         <div class="stagehead">
           <div class="stepno">4</div>
           <div>
-            <h2>Choose a trusted support group</h2>
-            <p class="sub">A third-party worker-support organization can review your draft and help identify the right process.</p>
+            <h2 data-i18n="s3h">Choose a trusted support group</h2>
+            <p class="sub" data-i18n="s3sub">A third-party worker-support organization can review your draft and help identify the right process.</p>
           </div>
         </div>
 
         <div class="ombud">
           <div class="avatar" aria-hidden="true">人</div>
           <div>
-            <b>Independent worker-support partner</b>
-            <p>Possible partners include migrant-worker support organizations, community groups, unions, legal clinics, or public consultation services. A real service must identify the recipient and explain its privacy rules before you share anything.</p>
+            <b data-i18n="partnerTitle">Independent worker-support partner</b>
+            <p data-i18n="partnerDesc">Possible partners include migrant-worker support organizations, community groups, unions, legal clinics, or public consultation services. A real service must identify the recipient and explain its privacy rules before you share anything.</p>
           </div>
         </div>
 
-        <label class="label" for="partner">Who should receive this first review?</label>
+        <label class="label" for="partner" data-i18n="receiveL">Who should receive this first review?</label>
         <select id="partner">
-          <option>Independent foreign-worker support organization</option>
-          <option>Community worker-support group</option>
-          <option>Union or worker representative</option>
-          <option>Public labor consultation service</option>
+          <option value="ngo" data-i18n="partner_ngo">Independent foreign-worker support organization</option>
+          <option value="community" data-i18n="partner_community">Community worker-support group</option>
+          <option value="union" data-i18n="partner_union">Union or worker representative</option>
+          <option value="public" data-i18n="partner_public">Public labor consultation service</option>
         </select>
 
-        <span class="label">Information to include in this first referral</span>
-        <div class="notice">The demo referral includes your issue type, approximate timeline, account, and records checklist. It excludes your name and employer name. Details in your story could still identify you, so review and remove them first.</div>
+        <span class="label" data-i18n="includeL">Information to include in this first referral</span>
+        <div class="notice" data-i18n="s3notice">The demo referral includes your issue type, approximate timeline, account, and records checklist. It excludes your name and employer name. Details in your story could still identify you, so review and remove them first.</div>
 
         <label class="checkbox">
           <input type="checkbox" id="sharePartner">
-          <span>I choose to share this draft anonymously with the selected support group for review. I understand anonymity cannot be guaranteed if the details identify me, and this demo does not actually transmit data.</span>
+          <span data-i18n="shareConsent">I choose to share this draft anonymously with the selected support group for review. I understand anonymity cannot be guaranteed if the details identify me, and this demo does not actually transmit data.</span>
         </label>
-        <div class="helper">The partner reviews the case and helps prepare an appropriate consultation or complaint form with you. They do not decide the legal outcome.</div>
+        <div class="helper" data-i18n="s3helper">The partner reviews the case and helps prepare an appropriate consultation or complaint form with you. They do not decide the legal outcome.</div>
 
         <div class="actions">
-          <button class="btn secondary" type="button" onclick="go(2)">← Back to my draft</button>
-          <button class="btn primary" type="button" onclick="requestReview()">Prepare partner review →</button>
+          <button class="btn secondary" type="button" onclick="go(2)" data-i18n="backDraft">← Back to my draft</button>
+          <button class="btn primary" type="button" onclick="requestReview()" data-i18n="preparePartner">Prepare partner review →</button>
         </div>
       </div>
     </div>
@@ -260,55 +279,53 @@
         <div class="stagehead">
           <div class="stepno">5</div>
           <div>
-            <h2>Review the proposed next step</h2>
-            <p class="sub">The support partner helps prepare a form. You review the exact content before any authority receives it.</p>
+            <h2 data-i18n="s4h">Review the proposed next step</h2>
+            <p class="sub" data-i18n="s4sub">The support partner helps prepare a form. You review the exact content before any authority receives it.</p>
           </div>
         </div>
 
-        <div id="partnerStatus" class="notice"><strong>Partner review preview.</strong> No information has been sent in this demo.</div>
+        <div id="partnerStatus" class="notice"></div>
 
         <div class="casegrid">
-          <div class="mini"><small>Issue</small><b id="routeIssue"></b></div>
-          <div class="mini"><small>Proposed recipient</small><b id="routeTarget"></b></div>
+          <div class="mini"><small data-i18n="issue">Issue</small><b id="routeIssue"></b></div>
+          <div class="mini"><small data-i18n="recipient">Proposed recipient</small><b id="routeTarget"></b></div>
         </div>
 
-        <label class="label" for="finalForm">Draft consultation / referral form — editable</label>
-        <textarea id="finalForm" style="min-height:200px"></textarea>
+        <label class="label" for="finalForm" data-i18n="formL">Draft consultation / referral form — editable</label>
+        <textarea id="finalForm" style="min-height:220px"></textarea>
 
-        <div class="notice warn">
-          <strong>Please check before approval.</strong> The support partner should confirm the correct office, procedure, language access, and confidentiality limits. Anonymous information may help authorities identify issues, but it may not provide an individual remedy or allow follow-up.
-        </div>
+        <div class="notice warn" data-i18n-html="warnHtml"><strong>Please check before approval.</strong> The support partner should confirm the correct office, procedure, language access, and confidentiality limits. Anonymous information may help authorities identify issues, but it may not provide an individual remedy or allow follow-up.</div>
 
         <label class="checkbox">
           <input id="approveConsent" type="checkbox">
-          <span>I reviewed this exact draft and approve sharing it with the named official consultation channel. I understand it may be used for the purpose stated by that channel. This is separate from the earlier partner-review consent.</span>
+          <span data-i18n="approveConsent">I reviewed this exact draft and approve sharing it with the named official consultation channel. I understand it may be used for the purpose stated by that channel. This is separate from the earlier partner-review consent.</span>
         </label>
 
-        <div id="sentState" class="notice" style="display:none"></div>
+        <div id="sentState" class="notice ok" hidden></div>
 
         <div class="routes">
           <div class="route">
-            <h3>Approve and proceed</h3>
-            <p>In a real service, send only after the partner confirms the recipient and the worker approves the final version.</p>
-            <button class="btn primary" type="button" onclick="approveForm()">Approve &amp; simulate submission</button>
+            <h3 data-i18n="approveTitle">Approve and proceed</h3>
+            <p data-i18n="approveDesc">In a real service, send only after the partner confirms the recipient and the worker approves the final version.</p>
+            <button class="btn primary" type="button" onclick="approveForm()" data-i18n="approveBtn">Approve &amp; simulate submission</button>
           </div>
           <div class="route">
-            <h3>Pause and keep it private</h3>
-            <p>Keep the draft private and review support options and official information first.</p>
-            <button class="btn secondary" type="button" onclick="cancelAndGuide()">Cancel and show my options</button>
+            <h3 data-i18n="pauseTitle">Pause and keep it private</h3>
+            <p data-i18n="pauseDesc">Keep the draft private and review support options and official information first.</p>
+            <button class="btn secondary" type="button" onclick="cancelAndGuide()" data-i18n="pauseBtn">Cancel and show my options</button>
           </div>
         </div>
 
-        <div id="nextOptions" class="notice" style="display:none;margin-top:16px"></div>
+        <div id="nextOptions" class="notice" hidden style="margin-top:16px"></div>
 
         <div class="actions">
-          <button class="btn secondary" type="button" onclick="go(3)">← Partner review</button>
-          <button class="textbtn" type="button" onclick="resetDemo()">Clear demo data</button>
+          <button class="btn secondary" type="button" onclick="go(3)" data-i18n="backPartner">← Partner review</button>
+          <button class="textbtn" type="button" onclick="resetDemo()" data-i18n="clear">Clear demo data</button>
         </div>
       </div>
     </div>
 
-    <div class="footer">
+    <div class="footer" data-i18n-html="footerHtml">
       AI assists with intake and documentation. Legal assessment, mediation, and formal intervention belong to qualified human professionals.<br>
       Haisai is a prototype by Team Haisai · JAPAN BY CHOICE Global Builders Hackathon, Beppu 2026.
     </div>
@@ -317,6 +334,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
