@@ -36,9 +36,13 @@ Every page has the same header, a closing call-to-action block, a multi-column f
 
 To change wording, edit the i18n files. To add or change a listing, edit `assets/data.js`.
 
-## Optional AI helper (Google Gemini)
+## Optional AI helper: on-device first (Chrome built-in AI)
 
-Off by default. When on, free-text chat messages get an answer from Gemini, and step 3 offers to translate the parts of the record still in the worker's words into Japanese, marked ［機械翻訳］. Text is anonymized first (phone numbers, emails, hidden words). The rules for the AI (not a person, no legal judgments under Article 72, only phone numbers from `RESOURCES`) are in `assets/ai.js`. "Talk to a person" always stays scripted.
+The helper answers free-text chat messages and offers, in step 3, to translate the parts of the record still in the worker's words into Japanese, marked ［機械翻訳］. Its rules (not a person, no legal judgments under Article 72, only phone numbers from `RESOURCES`, 110/119 first in danger) are in `assets/ai.js`. "Talk to a person" always stays scripted. Text is anonymized first (phone numbers, emails, hidden words).
+
+**On-device (default, in Chrome).** In desktop Chrome with built-in AI, the chat uses the Prompt API (Gemini Nano) and the translation uses the Translator API, both running on the computer itself: nothing typed leaves it and no key is needed. If Chrome still has to download the model, the page offers "Turn on on-device AI", and that click starts the one-time download. The built-in model writes English, Japanese and Spanish; for Burmese the chat stays scripted (translation works if Chrome supports the language pair). To check a demo laptop, open `chrome://on-device-internals`. If the Prompt API is not enabled on that Chrome version, turn on `chrome://flags/#prompt-api-for-gemini-nano`. Google's guidance asks for plenty of free disk space for the model.
+
+**Cloud backup (Google Gemini, with a key).** For browsers without built-in AI. When it is on, chat messages and text to translate are sent to Google (anonymized).
 
 To turn it on for a demo, either open the site with the key after `#ai=` (for example `https://karegeo.github.io/haisai/#ai=YOUR_KEY`; the key disappears from the address bar), or use "Turn on the AI helper" under the chat. The key is kept only in that browser tab and is never in this repository: Google scans public repositories for keys and may disable them.
 

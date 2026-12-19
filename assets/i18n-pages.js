@@ -414,3 +414,92 @@ addStrings({
     "sourceNoteAi": "AI အဖြေများ မှားနိုင်ပြီး ဥပဒေအကြံဉာဏ် မဟုတ်ပါ။ ဖုန်းနံပါတ်များကို ဤဆိုက်ရှိ တရားဝင်စာရင်းမှသာ ပေးပါသည်။"
   }
 });
+
+/* On-device AI (Chrome built-in AI) — later keys replace earlier ones. */
+addStrings({
+  "en": {
+    "aiLocalOnStatus": "On-device AI: on. It runs in Chrome on this computer, so nothing you type leaves it.",
+    "aiLocalReady": "This Chrome has on-device AI (Gemini Nano). Nothing you type would leave this computer.",
+    "aiLocalDownload": "This Chrome can run AI on this computer (Gemini Nano). Chrome downloads it once; after that, nothing you type leaves this computer.",
+    "aiLocalDownloading": "Chrome is downloading the on-device AI… {pct}%",
+    "aiLocalTurnOn": "Turn on on-device AI",
+    "aiLocalLang": "On-device AI can't reply in this language yet, so replies are scripted.",
+    "aiTurnOnLink": "Use cloud AI with a team key",
+    "guidedLocal": "Demo: on-device AI (Chrome)",
+    "privBoxLocal": "The AI runs in Chrome on this computer. Nothing you type is sent or saved.",
+    "aiTranslateLocalBtn": "Translate the marked parts on this computer",
+    "aiTranslateLocalNote": "Chrome translates them on this computer: nothing is sent. The result is marked ［機械翻訳］ (machine translation) so the reader checks it.",
+    "t_aiLocalOn": "On-device AI is on. Nothing leaves this computer.",
+    "t_aiLocalFail": "The on-device AI didn't answer. Replies are scripted.",
+    "aiPanelHtml": "<strong>Cloud AI helper (demo).</strong> For browsers without on-device AI. When it is on, what you type in the chat, and the parts of your record you ask to translate, are sent to Google's Gemini API. Phone numbers, emails and the words you choose to hide are removed first. It never decides or advises on your case. The key stays only in this browser tab.",
+    "prAiHtml": "<strong>The optional AI helper.</strong> In Chrome with built-in AI, the helper runs on your own computer (Gemini Nano): chat answers and translation happen there, and nothing you type is sent anywhere. In other browsers, the team can turn on a cloud helper (Google Gemini) instead; then chat messages and the parts of the record you ask to translate are sent to Google, after phone numbers, emails and hidden words are removed. Either way, the helper never decides or advises on your case."
+  },
+  "en-simple": {
+    "aiLocalOnStatus": "AI on this computer: on. It works inside Chrome. What you write does not leave this computer.",
+    "aiLocalReady": "This Chrome has AI inside it (Gemini Nano). What you write would not leave this computer.",
+    "aiLocalDownload": "This Chrome can run AI on this computer (Gemini Nano). Chrome gets it one time. After that, what you write does not leave this computer.",
+    "aiLocalDownloading": "Chrome is getting the AI… {pct}%",
+    "aiLocalTurnOn": "Turn on AI on this computer",
+    "aiLocalLang": "The AI on this computer cannot answer in this language yet. The answers are written in advance.",
+    "aiTurnOnLink": "Use AI on the internet with a team key",
+    "guidedLocal": "Test: AI on this computer (Chrome)",
+    "privBoxLocal": "The AI works inside Chrome on this computer. Nothing you write is sent or saved.",
+    "aiTranslateLocalBtn": "Translate the marked parts on this computer",
+    "aiTranslateLocalNote": "Chrome translates them on this computer. Nothing is sent. The new text says ［機械翻訳］ (machine translation), so the reader checks it.",
+    "t_aiLocalOn": "The AI on this computer is on. Nothing leaves this computer.",
+    "t_aiLocalFail": "The AI on this computer did not answer.",
+    "aiPanelHtml": "<strong>AI on the internet (test).</strong> This is for browsers without AI inside. When it is on, what you write in the chat goes to Google's Gemini AI. Parts of your record that you want translated go there too. First we remove phone numbers, emails and the words you want to hide. The AI never decides anything about your case. The key stays only in this browser tab.",
+    "prAiHtml": "<strong>The AI helper.</strong> In Chrome with AI inside, the AI works on your own computer (Gemini Nano). Nothing you write is sent anywhere. In other browsers, the team can turn on AI on the internet (Google Gemini). Then chat messages and text you want translated go to Google. First we remove phone numbers, emails and hidden words. The AI never decides anything about your case."
+  },
+  "ja": {
+    "aiLocalOnStatus": "端末内AI：オン。このパソコンのChromeの中で動くので、入力した内容は外に出ません。",
+    "aiLocalReady": "このChromeには端末内AI（Gemini Nano）があります。入力した内容はこのパソコンから出ません。",
+    "aiLocalDownload": "このChromeはこのパソコンでAIを動かせます（Gemini Nano）。最初に一度だけChromeがダウンロードし、その後は入力した内容がこのパソコンから出ません。",
+    "aiLocalDownloading": "Chromeが端末内AIをダウンロード中… {pct}%",
+    "aiLocalTurnOn": "端末内AIをオンにする",
+    "aiLocalLang": "端末内AIはまだこの言語で返答できないため、返答は定型文です。",
+    "aiTurnOnLink": "チームのキーでクラウドAIを使う",
+    "guidedLocal": "デモ：端末内AI（Chrome）",
+    "privBoxLocal": "AIはこのパソコンのChromeの中で動きます。入力した内容は送信も保存もされません。",
+    "aiTranslateLocalBtn": "印のある部分をこのパソコンで翻訳する",
+    "aiTranslateLocalNote": "Chromeがこのパソコンの中で翻訳します。何も送信されません。結果には［機械翻訳］と付くので、読む人が確認できます。",
+    "t_aiLocalOn": "端末内AIをオンにしました。何もこのパソコンから出ません。",
+    "t_aiLocalFail": "端末内AIが応答しませんでした。返答は定型文です。",
+    "aiPanelHtml": "<strong>クラウドAIヘルパー（デモ）</strong>　端末内AIのないブラウザ用です。オンにすると、チャットに入力した内容と、翻訳を頼んだ記録の部分が、GoogleのGemini APIに送られます。電話番号・メールアドレス・伏せたい言葉は先に取り除きます。あなたのケースについて判断や助言はしません。キーはこのブラウザのタブの中だけに保存されます。",
+    "prAiHtml": "<strong>任意のAIヘルパーについて</strong>　端末内AIのあるChromeでは、AIはあなたのパソコンの中で動きます（Gemini Nano）。チャットの返答も翻訳もその中で行われ、入力した内容はどこにも送られません。ほかのブラウザでは、チームがクラウドのAI（Google Gemini）をオンにできます。その場合、チャットのメッセージと翻訳を頼んだ記録の部分が、電話番号・メールアドレス・伏せた言葉を取り除いた上でGoogleに送られます。どちらの場合も、あなたのケースについて判断や助言はしません。"
+  },
+  "ja-easy": {
+    "aiLocalOnStatus": "パソコンの 中の AI：オン。Chromeの 中で うごきます。書いた ことは そとに 出ません。",
+    "aiLocalReady": "この Chromeには AI（Gemini Nano）が あります。書いた ことは この パソコンから 出ません。",
+    "aiLocalDownload": "この Chromeは この パソコンで AIを うごかせます（Gemini Nano）。はじめに 一回だけ Chromeが ダウンロードします。そのあと、書いた ことは この パソコンから 出ません。",
+    "aiLocalDownloading": "Chromeが AIを ダウンロード しています… {pct}%",
+    "aiLocalTurnOn": "パソコンの 中の AIを オンに する",
+    "aiLocalLang": "パソコンの 中の AIは この 言葉で まだ へんじが できません。へんじは きまった 文です。",
+    "aiTurnOnLink": "チームの キーで インターネットの AIを つかう",
+    "guidedLocal": "デモ：パソコンの 中の AI（Chrome）",
+    "privBoxLocal": "AIは この パソコンの Chromeの 中で うごきます。書いた ことは おくりません。ほぞんも しません。",
+    "aiTranslateLocalBtn": "しるしの ところを この パソコンで ほんやくする",
+    "aiTranslateLocalNote": "Chromeが この パソコンの 中で ほんやくします。なにも おくりません。けっかには ［機械翻訳］ と つきます。読む 人が よく 見ます。",
+    "t_aiLocalOn": "パソコンの 中の AIを オンに しました。なにも そとに 出ません。",
+    "t_aiLocalFail": "パソコンの 中の AIが へんじを しませんでした。",
+    "aiPanelHtml": "<strong>インターネットの AI（デモ）</strong>　AIが 中に ない ブラウザの ためです。オンに すると、チャットに 書いた ことが Google の Gemini に おくられます。ほんやくを たのんだ きろくも おくられます。電話番号や メールアドレス、かくしたい 言葉は さきに けします。AIは あなたの ことを きめません。キーは この ブラウザの タブの 中だけに あります。",
+    "prAiHtml": "<strong>AIヘルパーに ついて</strong>　AIが 中に ある Chromeでは、AIは あなたの パソコンの 中で うごきます（Gemini Nano）。書いた ことは どこにも おくりません。ほかの ブラウザでは、チームが インターネットの AI（Google Gemini）を オンに できます。その ときは、チャットの メッセージと ほんやくを たのんだ きろくが Google に おくられます。電話番号、メールアドレス、かくした 言葉は さきに けします。AIは あなたの ことを きめません。"
+  },
+  "my": {
+    "aiLocalOnStatus": "စက်ပေါ်ရှိ AI - ဖွင့်ထားသည်။ ဤကွန်ပျူတာရှိ Chrome ထဲတွင် အလုပ်လုပ်သဖြင့် သင်ရေးသည့်အရာ အပြင်သို့ မထွက်ပါ။",
+    "aiLocalReady": "ဤ Chrome တွင် စက်ပေါ်ရှိ AI (Gemini Nano) ရှိပါသည်။ သင်ရေးသည့်အရာ ဤကွန်ပျူတာမှ မထွက်ပါ။",
+    "aiLocalDownload": "ဤ Chrome သည် ဤကွန်ပျူတာပေါ်တွင် AI (Gemini Nano) ကို အသုံးပြုနိုင်ပါသည်။ Chrome က တစ်ကြိမ်သာ download လုပ်ပါမည်။ ထို့နောက် သင်ရေးသည့်အရာ ဤကွန်ပျူတာမှ မထွက်ပါ။",
+    "aiLocalDownloading": "Chrome က စက်ပေါ်ရှိ AI ကို download လုပ်နေသည်… {pct}%",
+    "aiLocalTurnOn": "စက်ပေါ်ရှိ AI ကို ဖွင့်ရန်",
+    "aiLocalLang": "စက်ပေါ်ရှိ AI သည် ဤဘာသာစကားဖြင့် မဖြေနိုင်သေးသဖြင့် အဖြေများကို ကြိုရေးထားသည်။",
+    "aiTurnOnLink": "အဖွဲ့၏ key ဖြင့် cloud AI ကို သုံးရန်",
+    "guidedLocal": "စမ်းသပ်ချက် - စက်ပေါ်ရှိ AI (Chrome)",
+    "privBoxLocal": "AI သည် ဤကွန်ပျူတာရှိ Chrome ထဲတွင် အလုပ်လုပ်ပါသည်။ သင်ရေးသည့်အရာကို မပို့ပါ၊ မသိမ်းပါ။",
+    "aiTranslateLocalBtn": "အမှတ်အသားပါ အပိုင်းများကို ဤကွန်ပျူတာပေါ်တွင် ဘာသာပြန်ရန်",
+    "aiTranslateLocalNote": "Chrome က ဤကွန်ပျူတာထဲတွင် ဘာသာပြန်ပါသည်။ ဘာမှ မပို့ပါ။ ရလဒ်တွင် ［機械翻訳］ (စက်ဘာသာပြန်) ဟု ပါသဖြင့် ဖတ်သူက စစ်ဆေးနိုင်ပါသည်။",
+    "t_aiLocalOn": "စက်ပေါ်ရှိ AI ကို ဖွင့်ပြီးပါပြီ။ ဘာမှ ဤကွန်ပျူတာမှ မထွက်ပါ။",
+    "t_aiLocalFail": "စက်ပေါ်ရှိ AI မဖြေပါ။",
+    "aiPanelHtml": "<strong>Cloud AI အကူ (စမ်းသပ်ချက်)။</strong> စက်ပေါ်ရှိ AI မပါသော browser များအတွက်ဖြစ်သည်။ ဖွင့်ထားလျှင် chat တွင် သင်ရေးသည့်အရာနှင့် ဘာသာပြန်ရန် တောင်းဆိုသည့် မှတ်တမ်းအပိုင်းများကို Google ၏ Gemini API သို့ ပို့ပါမည်။ ဖုန်းနံပါတ်၊ အီးမေးလ်နှင့် ဖျောက်ထားလိုသော စကားလုံးများကို အရင်ဖယ်ရှားပါသည်။ သင့်ကိစ္စအတွက် ဆုံးဖြတ်ခြင်း သို့မဟုတ် အကြံပေးခြင်း မပြုပါ။ key ကို ဤ browser tab တွင်သာ သိမ်းထားပါသည်။",
+    "prAiHtml": "<strong>ရွေးချယ်နိုင်သော AI အကူ။</strong> စက်ပေါ်ရှိ AI ပါသော Chrome တွင် AI သည် သင့်ကွန်ပျူတာထဲတွင် အလုပ်လုပ်ပါသည် (Gemini Nano)။ သင်ရေးသည့်အရာ မည်သည့်နေရာသို့မှ မပို့ပါ။ အခြား browser များတွင် အဖွဲ့က cloud AI (Google Gemini) ကို ဖွင့်နိုင်ပါသည်။ ထိုအခါ chat စာများနှင့် ဘာသာပြန်ရန် တောင်းသည့် မှတ်တမ်းအပိုင်းများကို ဖုန်းနံပါတ်၊ အီးမေးလ်နှင့် ဖျောက်ထားသော စကားလုံးများ ဖယ်ရှားပြီးမှ Google သို့ ပို့ပါသည်။ မည်သို့ပင်ဖြစ်စေ သင့်ကိစ္စအတွက် ဆုံးဖြတ်ခြင်း သို့မဟုတ် အကြံပေးခြင်း မပြုပါ။"
+  }
+});
