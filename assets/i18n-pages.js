@@ -503,3 +503,26 @@ addStrings({
     "prAiHtml": "<strong>ရွေးချယ်နိုင်သော AI အကူ။</strong> စက်ပေါ်ရှိ AI ပါသော Chrome တွင် AI သည် သင့်ကွန်ပျူတာထဲတွင် အလုပ်လုပ်ပါသည် (Gemini Nano)။ သင်ရေးသည့်အရာ မည်သည့်နေရာသို့မှ မပို့ပါ။ အခြား browser များတွင် အဖွဲ့က cloud AI (Google Gemini) ကို ဖွင့်နိုင်ပါသည်။ ထိုအခါ chat စာများနှင့် ဘာသာပြန်ရန် တောင်းသည့် မှတ်တမ်းအပိုင်းများကို ဖုန်းနံပါတ်၊ အီးမေးလ်နှင့် ဖျောက်ထားသော စကားလုံးများ ဖယ်ရှားပြီးမှ Google သို့ ပို့ပါသည်။ မည်သို့ပင်ဖြစ်စေ သင့်ကိစ္စအတွက် ဆုံးဖြတ်ခြင်း သို့မဟုတ် အကြံပေးခြင်း မပြုပါ။"
   }
 });
+
+addStrings({
+  "en": {
+    "aiLocalDownloadingBg": "Chrome is downloading the on-device AI in the background. This can take a while; you can keep using the page, and it turns on by itself when ready.",
+    "aiLocalRetry": "Check again"
+  },
+  "en-simple": {
+    "aiLocalDownloadingBg": "Chrome is getting the AI. This can take some time. You can use the page now. The AI turns on by itself when it is ready.",
+    "aiLocalRetry": "Check again"
+  },
+  "ja": {
+    "aiLocalDownloadingBg": "Chromeが端末内AIをバックグラウンドでダウンロードしています。時間がかかることがあります。このままページを使えます。準備ができると自動でオンになります。",
+    "aiLocalRetry": "もう一度確認する"
+  },
+  "ja-easy": {
+    "aiLocalDownloadingBg": "Chromeが AIを ダウンロード しています。時間が かかる ことが あります。この ページは このまま つかえます。じゅんびが できたら AIは じぶんで オンに なります。",
+    "aiLocalRetry": "もう 一回 たしかめる"
+  },
+  "my": {
+    "aiLocalDownloadingBg": "Chrome က စက်ပေါ်ရှိ AI ကို နောက်ကွယ်တွင် download လုပ်နေသည်။ အချိန်ကြာနိုင်ပါသည်။ စာမျက်နှာကို ဆက်သုံးနိုင်ပြီး အဆင်သင့်ဖြစ်လျှင် အလိုအလျောက် ဖွင့်ပါမည်။",
+    "aiLocalRetry": "ထပ်စစ်ရန်"
+  }
+});
