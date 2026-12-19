@@ -109,6 +109,7 @@ a{color:var(--brand)}
 .aipanel form{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .aipanel input{width:100%;max-width:420px}
 .aitranslate{margin:10px 0 0;font-size:16px}
+.aidebug{background:#1c2b39;color:#f1f5f8;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px 14px;border-radius:10px;white-space:pre-wrap;word-break:break-word;margin:10px 0;max-height:320px;overflow:auto}
 mark{background:linear-gradient(transparent 58%,#f6d9c2 58%);color:inherit;padding:0 .05em}
 
 /* ── Tool layout ── */
