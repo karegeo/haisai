@@ -296,6 +296,10 @@ html:lang(my) .hero-h{font-size:36px;line-height:1.55}
 html:lang(my) .stage h2,html:lang(my) .dont h2,html:lang(my) .pillars h2,html:lang(my) .pagehead h1{font-size:28px;line-height:1.6}
 html:lang(my) .bubble,html:lang(my) .notice{line-height:1.85}
 html:lang(my) .nav a{font-size:15px;padding:6px 8px}
+/* Burmese menu labels are long: always put the menu on its own row */
+html:lang(my) .top{flex-wrap:wrap;gap:8px 14px;padding-top:10px;padding-bottom:10px}
+html:lang(my) .nav{order:3;width:100%;margin:0;overflow-x:auto}
+html:lang(my) .topright{margin-left:auto}
 html:lang(ja) .hero-h{font-size:46px;line-height:1.35}
 html:lang(ja) .pillars h2,html:lang(ja) .dont h2{font-size:36px;line-height:1.35}
 html:lang(ja) .precta h2{font-size:46px;line-height:1.3}
@@ -361,6 +365,6 @@ html:lang(ja) .stage h2{font-size:27px;line-height:1.4}
 }
 
 /* ── Design picker (hackathon only: compare design versions) ── */
-.designpick{position:fixed;left:14px;bottom:14px;z-index:50;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:6px 8px 6px 12px;font:700 14px/1 var(--sans);border:2px solid #fff}
-.designpick select{width:auto;padding:4px 30px 4px 8px!important;font-size:14px;border:2px solid #fff;background-color:#fff;color:#141414}
+.designpick{display:inline-flex;align-items:center;gap:6px;margin-left:12px;white-space:nowrap}
+.designpick select{width:auto;padding:1px 28px 1px 8px!important;font-size:15px;font-weight:700;border:2px solid currentColor;background-color:#fff;color:#141414}
 @media print{.designpick{display:none}}

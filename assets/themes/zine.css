@@ -96,3 +96,10 @@ html{overflow-x:clip}
 .brandsub{display:none}
 .nav a{font-size:15px;padding:6px 7px}
 .exit,.langpick select{font-size:14px}
+@media(max-width:860px){
+  .hero-h{font-size:32px}
+  .stage h2{font-size:24px}
+  .pillars h2,.dont h2,.precta h2,.pagehead h1{font-size:28px}
+  .hero-h,.stage h2,.pillars h2,.dont h2,.precta h2,.pagehead h1{overflow-wrap:anywhere}
+  .card{box-shadow:4px 4px 0 #111}
+}

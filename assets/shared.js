@@ -203,18 +203,20 @@ function quickExit() {
    Pick one with ?design=<name>; links keep it, like the language. */
 
 const THEMES = ["notice", "plain", "zine", "letter"];
+const ASSET_VERSION = 4; // bump with the ?v= in the HTML files when CSS or JS changes, so browsers fetch fresh files
 HAISAI.theme = THEMES.includes(new URLSearchParams(location.search).get("design"))
   ? new URLSearchParams(location.search).get("design")
   : THEMES[0];
 if (HAISAI.theme !== THEMES[0])
-  document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="assets/themes/${HAISAI.theme}.css">`);
+  document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="assets/themes/${HAISAI.theme}.css?v=${ASSET_VERSION}">`);
 document.documentElement.dataset.design = HAISAI.theme;
 
 function renderDesignPicker() {
   const opts = THEMES.map((n) => `<option value="${n}"${n === HAISAI.theme ? " selected" : ""}>${n}</option>`).join("");
-  document.body.insertAdjacentHTML(
+  // Lives in the demo banner, so it never covers content.
+  document.querySelector(".demobar").insertAdjacentHTML(
     "beforeend",
-    `<label class="designpick"><span>Design</span><select>${opts}</select></label>`
+    ` <label class="designpick"><span>Design:</span> <select>${opts}</select></label>`
   );
   document.querySelector(".designpick select").addEventListener("change", (e) => {
     const url = new URL(location.href);
