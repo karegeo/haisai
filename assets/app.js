@@ -87,6 +87,7 @@ function addBubble(text, who = "bot") {
   });
   $("chatbody").append(b);
   $("chatbody").scrollTop = $("chatbody").scrollHeight;
+  return b;
 }
 const botSay = (key) => setTimeout(() => addBubble(t(key)), 300);
 
@@ -152,6 +153,8 @@ $("chatForm").addEventListener("submit", (e) => {
     return nextQuestion();
   }
   const key = Object.keys(KEYWORDS).find((k) => KEYWORDS[k].test(text));
+  // With the optional AI helper on, free text gets an AI answer; "talk to a person" stays scripted.
+  if (key !== "person" && typeof AI !== "undefined" && AI.on) return aiReply(text);
   setTimeout(() => addBubble(key ? ANSWERS[key]() : t("a_default")), 300);
   if (key === "person") setTimeout(() => go(3), 1600);
 });
@@ -181,6 +184,16 @@ function anonymize(text, lang) {
   return text;
 }
 
+/* The checked Japanese version of a sample-case field, if this text is from the sample. */
+const sampleJa = (field, text) => (state.sampleLang && SAMPLE.own[state.sampleLang][field] === text ? SAMPLE.own.ja[field] : null);
+
+function diaryText(text, lang, markUntranslated) {
+  if (lang !== "ja" || looksJapanese(text)) return text;
+  if (typeof AI !== "undefined" && AI.translations.has(text)) return "［機械翻訳］" + AI.translations.get(text);
+  markUntranslated();
+  return "［原文］" + text;
+}
+
 function buildRecord(lang) {
   const L = (k) => tr(lang, k);
   const anon = $("anonymize").checked;
@@ -191,14 +204,15 @@ function buildRecord(lang) {
     const text = val(field);
     if (!text) return L("notProvided");
     if (lang !== "ja" || looksJapanese(text)) return text;
-    const sample = state.sampleLang && SAMPLE.own[state.sampleLang][field] === text ? SAMPLE.own.ja[field] : null;
+    const sample = sampleJa(field, text);
     if (sample) return sample;
+    if (typeof AI !== "undefined" && AI.translations.has(text)) return "［機械翻訳］" + AI.translations.get(text);
     untranslated = true;
     return "［原文］" + text;
   };
   const diary =
     $("diaryInclude").checked && state.diary.length
-      ? state.diary.map((d) => `・${fmtTime(d.when, lang)}  ${lang === "ja" && !looksJapanese(d.text) ? ((untranslated = true), "［原文］") : ""}${d.text}`)
+      ? state.diary.map((d) => `・${fmtTime(d.when, lang)}  ${diaryText(d.text, lang, () => (untranslated = true))}`)
       : null;
 
   const lines = [
@@ -226,6 +240,7 @@ function buildRecord(lang) {
 
 function renderJapanese() {
   $("recordJa").textContent = buildRecord("ja");
+  if (typeof aiRender === "function") aiRender();
 }
 
 function rebuildRecords() {

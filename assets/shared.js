@@ -5,7 +5,7 @@
 const HAISAI = { lang: "en-simple", hooks: [] };
 /* Simple English is the default; it is left out of links and the address bar. */
 const DEFAULT_LANG = "en-simple";
-const FURI_VERSION = 10;
+const FURI_VERSION = 11;
 const REPO_URL = "https://github.com/karegeo/haisai";
 
 const $ = (id) => document.getElementById(id);
