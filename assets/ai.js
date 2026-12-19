@@ -49,15 +49,25 @@ const localOptions = () => ({
 });
 
 /* Ask Chrome what is possible in the current language. Called on load and on language change. */
+/* Chrome's availability checks can hang (for example while it updates its models): give up after a while. */
+const withTimeout = (promise, ms, fallback) =>
+  Promise.race([promise.catch(() => fallback), new Promise((r) => setTimeout(() => r(fallback), ms))]);
+
 async function localCheck() {
+  clearTimeout(LOCAL.timer);
+  const before = LOCAL.chat;
   if (!("LanguageModel" in self)) LOCAL.chat = "none";
   else if (!LOCAL_CHAT_LANGS.includes(localOut())) LOCAL.chat = "lang";
-  else LOCAL.chat = await LanguageModel.availability(localOptions()).catch(() => "unavailable");
+  else LOCAL.chat = await withTimeout(LanguageModel.availability(localOptions()), 8000, "unavailable");
+  // Chrome downloads the model in the background and may pause: keep checking until it is ready.
+  if (LOCAL.chat === "downloading") LOCAL.timer = setTimeout(localCheck, 15000);
+  if (before === "downloading" && LOCAL.chat === "available" && LOCAL.enabled) toast(t("t_aiLocalOn"));
+  aiRender();
   if (!("Translator" in self)) LOCAL.translate = "none";
   else {
     // With a Japanese page, the worker most likely writes in English; the detector checks each text.
     const source = localOut() === "ja" ? "en" : localOut();
-    LOCAL.translate = await Translator.availability({ sourceLanguage: source, targetLanguage: "ja" }).catch(() => "unavailable");
+    LOCAL.translate = await withTimeout(Translator.availability({ sourceLanguage: source, targetLanguage: "ja" }), 8000, "unavailable");
   }
   aiRender();
 }
@@ -95,9 +105,8 @@ async function localTurnOn() {
       LOCAL.chat = "available";
     } catch (e) {
       console.warn("On-device AI:", e);
-      LOCAL.chat = "unavailable";
       toast(t("t_aiLocalFail"));
-      return aiRender();
+      return localCheck();
     }
   }
   toast(t("t_aiLocalOn"));
@@ -389,7 +398,9 @@ function aiRender() {
   let status, link;
   if (AI.cloud) [status, link] = [t("aiOnStatus"), "aiTurnOff"];
   else if (localChatOn()) [status, link] = [t("aiLocalOnStatus"), "aiTurnOff"];
-  else if (LOCAL.chat === "downloading") [status, link] = [fill(t("aiLocalDownloading"), { pct: LOCAL.progress }), null];
+  else if (LOCAL.chat === "downloading")
+    // Without a live progress number (after a reload, or while Chrome unpacks), don't show a misleading 0%.
+    [status, link] = [LOCAL.progress > 0 && LOCAL.progress < 100 ? fill(t("aiLocalDownloading"), { pct: LOCAL.progress }) : t("aiLocalDownloadingBg"), "aiLocalRetry"];
   else if (["available", "downloadable"].includes(LOCAL.chat))
     [status, link] = [t(LOCAL.chat === "available" ? "aiLocalReady" : "aiLocalDownload"), "aiLocalTurnOn"];
   else [status, link] = [t(LOCAL.chat === "lang" ? "aiLocalLang" : "aiOffStatus"), "aiTurnOnLink"];
@@ -412,7 +423,7 @@ function aiRender() {
 
 $("aiToggle").addEventListener("click", () => {
   const does = $("aiToggle").dataset.does;
-  if (does === "aiLocalTurnOn") return localTurnOn();
+  if (does === "aiLocalTurnOn" || does === "aiLocalRetry") return localTurnOn();
   if (does === "aiTurnOff") {
     if (AI.cloud) {
       sessionStorage.removeItem("haisaiAiKey");
