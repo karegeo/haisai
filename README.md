@@ -10,9 +10,16 @@ Haisai helps a worker in Japan organize a workplace concern, prepare a clear rec
 |---|---|
 | `index.html` | Page content and the five stages |
 | `assets/style.css` | Design. Colours and fonts are variables at the top |
-| `assets/app.js` | Demo logic: stage navigation, guide replies, draft generation |
+| `assets/i18n.js` | All visible text, in English, 日本語 and မြန်မာ. Edit wording here |
+| `assets/app.js` | Demo logic: stage navigation, language switching, guide replies, draft generation |
 | `assets/favicon.svg` | Tab icon |
 | `.nojekyll` | Tells GitHub Pages to serve files as they are |
+
+## Languages
+
+The page opens in the browser's language if it is English, Japanese or Burmese, otherwise English. You can force one with `?lang=ja` or `?lang=my` in the URL.
+
+Every string has a key in `assets/i18n.js`. A key missing from one language falls back to English. The Japanese and Burmese text was machine-drafted, so a native speaker should check it.
 
 ## Publish with GitHub Pages
 
