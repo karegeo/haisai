@@ -5,9 +5,9 @@
    assets/i18n-en-simple.js and assets/i18n-ja-easy.js; a key missing there falls back to its base language.
    The Japanese and Burmese text was machine-drafted: have a native speaker check it. */
 
-const I18N = { en: {}, "en-simple": {}, ja: {}, "ja-easy": {}, my: {} };
-/* Plain-language variants and the language they fall back to. */
-const BASE_LANG = { "en-simple": "en", "ja-easy": "ja" };
+const I18N = { en: {}, "en-simple": {}, ja: {}, "ja-furi": {}, "ja-easy": {}, my: {} };
+/* Plain-language variants, Japanese with furigana, and the language they fall back to. */
+const BASE_LANG = { "en-simple": "en", "ja-furi": "ja", "ja-easy": "ja" };
 const baseLang = (lang) => BASE_LANG[lang] || lang;
 /* Plain versions of text in data.js, keyed by the original English text. */
 const PLAIN = {};

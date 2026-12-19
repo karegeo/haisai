@@ -2,7 +2,10 @@
    Each page has <div id="site-header"></div> and <div id="site-footer"></div>
    and sets <body data-page="home|partners|resources|privacy|contact">. */
 
-const HAISAI = { lang: "en", hooks: [] };
+const HAISAI = { lang: "en-simple", hooks: [] };
+/* Simple English is the default; it is left out of links and the address bar. */
+const DEFAULT_LANG = "en-simple";
+const FURI_VERSION = 10;
 const REPO_URL = "https://github.com/karegeo/haisai";
 
 const $ = (id) => document.getElementById(id);
@@ -44,7 +47,7 @@ function renderChrome() {
       <div class="topright">
         <label class="langpick"><span class="sr" data-i18n="langLabel"></span>
           <select class="langsel">
-            <option value="en">English</option><option value="en-simple">Simple English</option><option value="ja">日本語</option><option value="ja-easy">やさしい日本語</option><option value="my">မြန်မာ</option>
+            <option value="en">English</option><option value="en-simple">Simple English</option><option value="ja">日本語</option><option value="ja-furi">日本語（ふりがな）</option><option value="ja-easy">やさしい日本語</option><option value="my">မြန်မာ</option>
           </select>
         </label>
         <button class="exit" type="button" data-i18n="exit" data-i18n-title="exitTitle"></button>
@@ -114,7 +117,7 @@ function renderChrome() {
         </nav>
         <label class="langpick"><span class="sr" data-i18n="langLabel"></span>
           <select class="langsel">
-            <option value="en">English</option><option value="en-simple">Simple English</option><option value="ja">日本語</option><option value="ja-easy">やさしい日本語</option><option value="my">မြန်မာ</option>
+            <option value="en">English</option><option value="en-simple">Simple English</option><option value="ja">日本語</option><option value="ja-furi">日本語（ふりがな）</option><option value="ja-easy">やさしい日本語</option><option value="my">မြန်မာ</option>
           </select>
         </label>
       </div>
@@ -143,13 +146,75 @@ function applyLang(lang) {
     a.dataset.base ||= a.getAttribute("href");
     const [path, hash] = a.dataset.base.split("#");
     const q = new URLSearchParams();
-    if (lang !== "en") q.set("lang", lang);
+    if (lang !== DEFAULT_LANG) q.set("lang", lang);
     a.href = path + (q.toString() ? "?" + q : "") + (hash ? "#" + hash : "");
   });
   const url = new URL(location.href);
-  lang === "en" ? url.searchParams.delete("lang") : url.searchParams.set("lang", lang);
+  lang === DEFAULT_LANG ? url.searchParams.delete("lang") : url.searchParams.set("lang", lang);
   history.replaceState(null, "", url);
   HAISAI.hooks.forEach((fn) => fn(lang));
+  setFurigana(FURI_LANGS.has(lang));
+}
+
+/* ───────── Furigana ─────────
+   日本語（ふりがな） and やさしい日本語 show readings above kanji. The readings are made in
+   advance by tools/furigana.py (assets/furigana.js, loaded only when needed). Text that is
+   not known in advance gets readings word by word. Form fields and the record are left alone. */
+
+const FURI_LANGS = new Set(["ja-furi", "ja-easy"]);
+const FURI_SKIP = "script,style,textarea,input,select,option,ruby,rt,#recordJa,[data-nofuri]";
+const HAS_KANJI = /[\u3400-\u4dbf\u4e00-\u9fff々〆ヶ]/;
+let furiOn = false, furiWords = null;
+const furiObserver = new MutationObserver((muts) => {
+  if (!furiOn || !window.FURIGANA) return;
+  for (const m of muts)
+    for (const n of m.addedNodes) {
+      if (!n.isConnected) continue;
+      if (n.nodeType === 3) furiText(n);
+      else if (n.nodeType === 1) furiTree(n);
+    }
+});
+
+function furiText(node) {
+  const s = node.data;
+  if (!HAS_KANJI.test(s) || !node.parentElement || node.parentElement.closest(FURI_SKIP)) return;
+  const core = s.trim();
+  const esc = core.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const html = FURIGANA.frags[core] ?? esc.replace(furiWords, (w) => FURIGANA.words[w]);
+  if (!html.includes("<ruby")) return;
+  const tpl = document.createElement("template");
+  tpl.innerHTML = html;
+  const at = s.indexOf(core);
+  node.replaceWith(s.slice(0, at), tpl.content, s.slice(at + core.length));
+}
+
+function furiTree(root) {
+  if (root.closest && root.closest(FURI_SKIP)) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(furiText);
+}
+
+function setFurigana(on) {
+  furiOn = on;
+  document.documentElement.classList.toggle("furi", on);
+  if (!on) {
+    $$("ruby.fu").forEach((r) => r.replaceWith(r.firstChild.data));
+    document.body.normalize();
+    return;
+  }
+  const run = () => {
+    if (!furiOn) return;
+    furiWords ||= new RegExp(Object.keys(FURIGANA.words).sort((a, b) => b.length - a.length).join("|"), "g");
+    furiTree(document.body);
+    furiObserver.observe(document.body, { childList: true, subtree: true });
+  };
+  if (window.FURIGANA) return run();
+  const sc = document.createElement("script");
+  sc.src = "assets/furigana.js?v=" + FURI_VERSION;
+  sc.onload = run;
+  document.head.append(sc);
 }
 
 function onLangChange(e) {
@@ -208,6 +273,7 @@ function startPage() {
   document.addEventListener("keydown", (e) => e.key === "Escape" && e.shiftKey && quickExit());
   $$(".langsel").forEach((s) => s.addEventListener("change", onLangChange));
   const urlLang = new URLSearchParams(location.search).get("lang");
-  const browserLang = (navigator.language || "en").slice(0, 2);
-  applyLang(I18N[urlLang] ? urlLang : I18N[browserLang] ? browserLang : "en");
+  // Japanese and Burmese browsers open in their language; everyone else gets Simple English.
+  const browserLang = (navigator.language || "").slice(0, 2);
+  applyLang(I18N[urlLang] ? urlLang : browserLang === "ja" || browserLang === "my" ? browserLang : DEFAULT_LANG);
 }

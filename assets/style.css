@@ -44,7 +44,7 @@ a{color:var(--brand)}
 .demotag{display:inline-block;background:var(--sun-ink);color:#fff;font-size:14px;font-weight:800;letter-spacing:.12em;padding:2px 7px;border-radius:5px;vertical-align:1px}
 
 /* ── Header ── */
-.top{position:sticky;top:0;z-index:20;min-height:66px;padding:0 max(22px,calc((100% - var(--wrap))/2));display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;min-height:66px;padding:0 max(22px,calc((100% - var(--wrap))/2));display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
 .brandmark{width:34px;height:34px;border-radius:10px;background:var(--brand);flex:none}
 .brandname{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.01em}
@@ -309,6 +309,10 @@ html:lang(my) .hero-h{font-size:32px;line-height:1.6}
 html:lang(my) .stage h2,html:lang(my) .dont h2,html:lang(my) .pillars h2,html:lang(my) .pagehead h1{font-size:22px;line-height:1.6}
 html:lang(my) .bubble,html:lang(my) .notice{line-height:1.85}
 @media(max-width:1400px){html:lang(ja) .brandsub{display:none}}
+/* Furigana: readings above kanji are the one place small text is allowed. */
+rt{font-size:.5em;font-weight:500;color:inherit;letter-spacing:0}
+html.furi body,html.furi :is(p,li,dd,dt,td,label,blockquote,.bubble,.notice,.hero-p,.sub,.rrow,.mega a,.demobar){line-height:2.15}
+html.furi .hero-h,html.furi .stage h2,html.furi .pagehead h1,html.furi .precta h2{line-height:1.5}
 html:lang(my) .top,html[data-plain="ja-easy"] .top{flex-wrap:wrap;gap:8px 14px;padding-top:10px;padding-bottom:10px}
 html:lang(my) .nav,html[data-plain="ja-easy"] .nav{order:3;width:100%;margin:0;overflow-x:auto}
 html:lang(my) .topright,html[data-plain="ja-easy"] .topright{margin-left:auto}
