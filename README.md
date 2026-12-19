@@ -32,11 +32,11 @@ Every page has the same header, a closing call-to-action block, a multi-column f
 
 To change wording, edit the i18n files. To add or change a listing, edit `assets/data.js`.
 
-## Design versions
+## Design rules
 
-The look is CSS. `assets/style.css` is the base ("notice"), and each file in `assets/themes/` is an alternative layered on top: `plain` (public-service website), `zine` (photocopied community flyer) and `letter` (a personal letter). Switch with the **Design** picker in the bottom-left corner, or add `?design=plain` to the address; links keep the choice.
+The design lives in `assets/style.css`. House rules: no small grey text (body text is dark ink, nothing under 14px), no small uppercase labels above headlines, no rows of checkmark badges, no numbered card grids, and never two buttons side by side (one button per area; other actions are plain links).
 
-House rules for every design: no small grey text, no small uppercase labels above headlines, no rows of checkmark badges, no numbered card grids, and never two buttons side by side (one button per area; other actions are plain links).
+When you change a CSS or JS file, bump the `?v=` number on its links in the HTML files so browsers fetch the new version.
 
 ## Real numbers
 
