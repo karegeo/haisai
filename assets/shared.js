@@ -141,7 +141,6 @@ function applyLang(lang) {
     const [path, hash] = a.dataset.base.split("#");
     const q = new URLSearchParams();
     if (lang !== "en") q.set("lang", lang);
-    if (HAISAI.theme !== THEMES[0]) q.set("design", HAISAI.theme);
     a.href = path + (q.toString() ? "?" + q : "") + (hash ? "#" + hash : "");
   });
   const url = new URL(location.href);
@@ -198,38 +197,10 @@ function quickExit() {
   window.location.replace("https://www.google.com/search?q=weather");
 }
 
-/* ───────── Design versions (for comparing looks during the hackathon) ─────────
-   Each version is one CSS file in assets/themes/ layered over style.css.
-   Pick one with ?design=<name>; links keep it, like the language. */
-
-const THEMES = ["notice", "plain", "zine", "letter"];
-const ASSET_VERSION = 4; // bump with the ?v= in the HTML files when CSS or JS changes, so browsers fetch fresh files
-HAISAI.theme = THEMES.includes(new URLSearchParams(location.search).get("design"))
-  ? new URLSearchParams(location.search).get("design")
-  : THEMES[0];
-if (HAISAI.theme !== THEMES[0])
-  document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="assets/themes/${HAISAI.theme}.css?v=${ASSET_VERSION}">`);
-document.documentElement.dataset.design = HAISAI.theme;
-
-function renderDesignPicker() {
-  const opts = THEMES.map((n) => `<option value="${n}"${n === HAISAI.theme ? " selected" : ""}>${n}</option>`).join("");
-  // Lives in the demo banner, so it never covers content.
-  document.querySelector(".demobar").insertAdjacentHTML(
-    "beforeend",
-    ` <label class="designpick"><span>Design:</span> <select>${opts}</select></label>`
-  );
-  document.querySelector(".designpick select").addEventListener("change", (e) => {
-    const url = new URL(location.href);
-    e.target.value === THEMES[0] ? url.searchParams.delete("design") : url.searchParams.set("design", e.target.value);
-    location.href = url;
-  });
-}
-
 /* ───────── Start ───────── */
 
 function startPage() {
   renderChrome();
-  renderDesignPicker();
   if (!$("toast")) document.body.insertAdjacentHTML("beforeend", '<div class="toast" id="toast" role="status" aria-live="polite"></div>');
   document.addEventListener("keydown", (e) => e.key === "Escape" && e.shiftKey && quickExit());
   $$(".langsel").forEach((s) => s.addEventListener("change", onLangChange));
