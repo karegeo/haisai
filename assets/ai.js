@@ -31,6 +31,29 @@ const AI = {
 
 /* ───────── On-device AI (Chrome built-in AI) ───────── */
 
+/* For the team: add #aidebug to the address to see what Chrome reports, step by step. */
+const AI_DEBUG = /aidebug/.test(location.hash + location.search);
+const aiLogLines = [];
+function aiLog(...parts) {
+  if (!AI_DEBUG) return;
+  const time = new Date().toLocaleTimeString();
+  aiLogLines.push(`${time}  ${parts.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" ")}`);
+  let box = $("aiDebug");
+  if (!box) {
+    box = Object.assign(document.createElement("pre"), { id: "aiDebug", className: "aidebug" });
+    box.setAttribute("data-nofuri", "");
+    $("aiPanel").before(box);
+  }
+  box.textContent = aiLogLines.join("\n");
+}
+if (AI_DEBUG) {
+  const brands = navigator.userAgentData?.brands?.map((b) => `${b.brand} ${b.version}`).join(", ") || navigator.userAgent;
+  aiLog("Browser:", brands);
+  aiLog("Features:", { LanguageModel: "LanguageModel" in self, Translator: "Translator" in self, LanguageDetector: "LanguageDetector" in self });
+  if ("LanguageModel" in self && LanguageModel.params)
+    LanguageModel.params().then((p) => aiLog("Model params:", p), (e) => aiLog("params() error:", e.name, e.message));
+}
+
 const LOCAL = {
   enabled: sessionStorage.getItem("haisaiLocalAi") !== "off",
   chat: "none", // "none" (no API) | "lang" (can't reply in this language) | "unavailable" | "downloadable" | "downloading" | "available"
@@ -44,7 +67,8 @@ const localOut = () => baseLang(HAISAI.lang);
 const localChatOn = () => LOCAL.enabled && LOCAL.chat === "available";
 const localTranslateOn = () => LOCAL.enabled && ["available", "downloadable", "downloading"].includes(LOCAL.translate);
 const localOptions = () => ({
-  expectedInputs: [{ type: "text", languages: [...new Set(["en", "ja", localOut()])] }],
+  // Ask only for the page's language: asking for more can make Chrome download extra language support.
+  expectedInputs: [{ type: "text", languages: [localOut()] }],
   expectedOutputs: [{ type: "text", languages: [localOut()] }],
 });
 
@@ -58,7 +82,12 @@ async function localCheck() {
   const before = LOCAL.chat;
   if (!("LanguageModel" in self)) LOCAL.chat = "none";
   else if (!LOCAL_CHAT_LANGS.includes(localOut())) LOCAL.chat = "lang";
-  else LOCAL.chat = await withTimeout(LanguageModel.availability(localOptions()), 8000, "unavailable");
+  else {
+    aiLog("LanguageModel.availability(", localOptions(), ")…");
+    LOCAL.chat = await withTimeout(LanguageModel.availability(localOptions()), 8000, "timeout");
+    aiLog("  →", LOCAL.chat);
+    if (LOCAL.chat === "timeout") LOCAL.chat = "unavailable";
+  }
   // Chrome downloads the model in the background and may pause: keep checking until it is ready.
   if (LOCAL.chat === "downloading") LOCAL.timer = setTimeout(localCheck, 15000);
   if (before === "downloading" && LOCAL.chat === "available" && LOCAL.enabled) toast(t("t_aiLocalOn"));
@@ -67,7 +96,9 @@ async function localCheck() {
   else {
     // With a Japanese page, the worker most likely writes in English; the detector checks each text.
     const source = localOut() === "ja" ? "en" : localOut();
-    LOCAL.translate = await withTimeout(Translator.availability({ sourceLanguage: source, targetLanguage: "ja" }), 8000, "unavailable");
+    LOCAL.translate = await withTimeout(Translator.availability({ sourceLanguage: source, targetLanguage: "ja" }), 8000, "timeout");
+    aiLog(`Translator.availability(${source} → ja) →`, LOCAL.translate);
+    if (LOCAL.translate === "timeout") LOCAL.translate = "unavailable";
   }
   aiRender();
 }
@@ -75,6 +106,7 @@ async function localCheck() {
 function localMonitor(m) {
   m.addEventListener("downloadprogress", (e) => {
     LOCAL.progress = Math.round(e.loaded * 100);
+    aiLog("downloadprogress:", LOCAL.progress + "%");
     if (LOCAL.chat === "downloadable") LOCAL.chat = "downloading";
     aiRender();
   });
@@ -84,17 +116,20 @@ async function localSession() {
   const forWhat = HAISAI.lang + "|" + state.issue;
   if (LOCAL.session && LOCAL.sessionFor === forWhat) return LOCAL.session;
   LOCAL.session?.destroy?.();
+  aiLog("LanguageModel.create()…");
   LOCAL.session = await LanguageModel.create({
     ...localOptions(),
     initialPrompts: [{ role: "system", content: aiSystemPrompt(true) }],
     monitor: localMonitor,
   });
   LOCAL.sessionFor = forWhat;
+  aiLog("  → session ready", { inputQuota: LOCAL.session.inputQuota });
   return LOCAL.session;
 }
 
 /* Turn on: if Chrome still needs to download the model, this click starts the download. */
 async function localTurnOn() {
+  aiLog("Turn on / check again clicked. State:", LOCAL.chat);
   LOCAL.enabled = true;
   sessionStorage.removeItem("haisaiLocalAi");
   if (LOCAL.chat === "downloadable" || LOCAL.chat === "downloading") {
@@ -105,6 +140,7 @@ async function localTurnOn() {
       LOCAL.chat = "available";
     } catch (e) {
       console.warn("On-device AI:", e);
+      aiLog("create() failed:", e.name, e.message);
       toast(t("t_aiLocalFail"));
       return localCheck();
     }
@@ -285,6 +321,7 @@ async function aiReply(text) {
       if (!(await localReply(text, bubble))) throw new Error("Empty answer");
     } catch (e) {
       console.warn("On-device AI:", e);
+      aiLog("prompt failed:", e.name, e.message);
       bubble.remove();
       toast(t("t_aiLocalFail"));
       addBubble(t("a_default"), "bot");
