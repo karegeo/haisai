@@ -7,7 +7,9 @@ const REPO_URL = "https://github.com/karegeo/haisai";
 
 const $ = (id) => document.getElementById(id);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-const t = (key) => I18N[HAISAI.lang]?.[key] ?? I18N.en[key] ?? key;
+/* Text for a key in a language, falling back to its base language and then to English. */
+const tr = (lang, key) => I18N[lang]?.[key] ?? I18N[baseLang(lang)]?.[key] ?? I18N.en[key] ?? key;
+const t = (key) => tr(HAISAI.lang, key);
 const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 const telHref = (phone) => "tel:" + phone.replace(/[^\d+]/g, "");
 
@@ -42,7 +44,7 @@ function renderChrome() {
       <div class="topright">
         <label class="langpick"><span class="sr" data-i18n="langLabel"></span>
           <select class="langsel">
-            <option value="en">English</option><option value="ja">日本語</option><option value="my">မြန်မာ</option>
+            <option value="en">English</option><option value="en-simple">Simple English</option><option value="ja">日本語</option><option value="ja-easy">やさしい日本語</option><option value="my">မြန်မာ</option>
           </select>
         </label>
         <button class="exit" type="button" data-i18n="exit" data-i18n-title="exitTitle"></button>
@@ -112,7 +114,7 @@ function renderChrome() {
         </nav>
         <label class="langpick"><span class="sr" data-i18n="langLabel"></span>
           <select class="langsel">
-            <option value="en">English</option><option value="ja">日本語</option><option value="my">မြန်မာ</option>
+            <option value="en">English</option><option value="en-simple">Simple English</option><option value="ja">日本語</option><option value="ja-easy">やさしい日本語</option><option value="my">မြန်မာ</option>
           </select>
         </label>
       </div>
@@ -127,7 +129,8 @@ function renderChrome() {
 function applyLang(lang) {
   if (!I18N[lang]) return;
   HAISAI.lang = lang;
-  document.documentElement.lang = lang;
+  document.documentElement.lang = baseLang(lang);
+  document.documentElement.dataset.plain = lang in BASE_LANG ? lang : "";
   document.title = `${t("pageTitle_" + document.body.dataset.page)} ${t("titleSuffix")}`;
   $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
   $$("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));

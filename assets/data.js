@@ -346,4 +346,4 @@ const SAMPLE = {
   },
 };
 
-const pick = (obj, lang) => (obj ? obj[lang] ?? obj.en : "");
+const pick = (obj, lang) => (obj ? obj[lang] ?? PLAIN[lang]?.[obj.en] ?? obj[baseLang(lang)] ?? obj.en : "");
