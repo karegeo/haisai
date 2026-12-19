@@ -58,7 +58,9 @@ const LOCAL = {
   enabled: sessionStorage.getItem("haisaiLocalAi") !== "off",
   chat: "none", // "none" (no API) | "lang" (can't reply in this language) | "unavailable" | "downloadable" | "downloading" | "available"
   translate: "none", // same states, for translating into Japanese
-  progress: 0,
+  progress: null, // last percent Chrome reported; null until it reports one
+  creating: null, // the create() call in progress, so two clicks don't start two
+  watching: false, // already following a download that was running before this page opened
   session: null,
   sessionFor: "",
 };
@@ -89,7 +91,10 @@ async function localCheck() {
     if (LOCAL.chat === "timeout") LOCAL.chat = "unavailable";
   }
   // Chrome downloads the model in the background and may pause: keep checking until it is ready.
-  if (LOCAL.chat === "downloading") LOCAL.timer = setTimeout(localCheck, 15000);
+  if (LOCAL.chat === "downloading") {
+    LOCAL.timer = setTimeout(localCheck, 15000);
+    localWatch();
+  }
   if (before === "downloading" && LOCAL.chat === "available" && LOCAL.enabled) toast(t("t_aiLocalOn"));
   aiRender();
   if (!("Translator" in self)) LOCAL.translate = "none";
@@ -105,8 +110,9 @@ async function localCheck() {
 
 function localMonitor(m) {
   m.addEventListener("downloadprogress", (e) => {
-    LOCAL.progress = Math.round(e.loaded * 100);
-    aiLog("downloadprogress:", LOCAL.progress + "%");
+    const pct = Math.floor(e.loaded * 100);
+    if (pct !== LOCAL.progress) aiLog("download progress:", pct + "%");
+    LOCAL.progress = pct;
     if (LOCAL.chat === "downloadable") LOCAL.chat = "downloading";
     aiRender();
   });
@@ -116,15 +122,39 @@ async function localSession() {
   const forWhat = HAISAI.lang + "|" + state.issue;
   if (LOCAL.session && LOCAL.sessionFor === forWhat) return LOCAL.session;
   LOCAL.session?.destroy?.();
+  if (LOCAL.creating) await LOCAL.creating.catch(() => {});
+  if (LOCAL.session && LOCAL.sessionFor === forWhat) return LOCAL.session;
   aiLog("LanguageModel.create()…");
-  LOCAL.session = await LanguageModel.create({
+  LOCAL.creating = LanguageModel.create({
     ...localOptions(),
     initialPrompts: [{ role: "system", content: aiSystemPrompt(true) }],
     monitor: localMonitor,
   });
+  try {
+    LOCAL.session = await LOCAL.creating;
+  } finally {
+    LOCAL.creating = null;
+  }
   LOCAL.sessionFor = forWhat;
   aiLog("  → session ready", { inputQuota: LOCAL.session.inputQuota });
   return LOCAL.session;
+}
+
+/* Chrome was already downloading when the page opened: follow that download, so the page can show progress. */
+async function localWatch() {
+  if (LOCAL.watching || LOCAL.session || !LOCAL.enabled) return;
+  LOCAL.watching = true;
+  aiLog("Following the download that is already running…");
+  try {
+    await localSession();
+    clearTimeout(LOCAL.timer);
+    LOCAL.chat = "available";
+    toast(t("t_aiLocalOn"));
+    aiRender();
+  } catch (e) {
+    // Some Chrome versions want a click first: "Check again" does that. Try only once by itself.
+    aiLog("Could not follow the download:", e.name, e.message);
+  }
 }
 
 /* Turn on: if Chrome still needs to download the model, this click starts the download. */
@@ -437,7 +467,7 @@ function aiRender() {
   else if (localChatOn()) [status, link] = [t("aiLocalOnStatus"), "aiTurnOff"];
   else if (LOCAL.chat === "downloading")
     // Without a live progress number (after a reload, or while Chrome unpacks), don't show a misleading 0%.
-    [status, link] = [LOCAL.progress > 0 && LOCAL.progress < 100 ? fill(t("aiLocalDownloading"), { pct: LOCAL.progress }) : t("aiLocalDownloadingBg"), "aiLocalRetry"];
+    [status, link] = [LOCAL.progress !== null && LOCAL.progress < 100 ? fill(t("aiLocalDownloading"), { pct: LOCAL.progress }) : t("aiLocalDownloadingBg"), "aiLocalRetry"];
   else if (["available", "downloadable"].includes(LOCAL.chat))
     [status, link] = [t(LOCAL.chat === "available" ? "aiLocalReady" : "aiLocalDownload"), "aiLocalTurnOn"];
   else [status, link] = [t(LOCAL.chat === "lang" ? "aiLocalLang" : "aiOffStatus"), "aiTurnOnLink"];
