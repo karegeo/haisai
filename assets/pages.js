@@ -11,7 +11,7 @@ function partnerCard(p) {
         <h3>${p.name}</h3>
         <span class="badge ${KIND_CLASS[p.kind]}">${t("kind_" + p.kind)}</span>
       </div>
-      ${p.joke ? `<div class="joke">🎬 ${t("jokeRef")}: ${pick(p.joke, L)}</div>` : ""}
+      ${p.joke ? `<div class="joke">${t("jokeRef")}: ${pick(p.joke, L)}</div>` : ""}
       <p>${pick(p.desc, L)}</p>
       <div class="rrow"><small>${t("cost")}</small><span>${pick(p.cost, L)}</span></div>
       <div class="rrow"><small>${t("langs")}</small><span>${p.langs}</span></div>

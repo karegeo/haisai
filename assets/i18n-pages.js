@@ -69,6 +69,8 @@ addStrings({
     cNeedHelpH: "Need help with a real problem?",
     cNeedHelp: "Please use the free services on the resources page. They are real.",
 
+    cMap: "Map of a fictional address",
+
     pageTitle_privacy: "Haisai — Privacy",
     prH: "Privacy",
     prLead: "People who speak up at work can lose their job, their visa or their home. Protecting them is the whole point of Haisai.",
@@ -158,6 +160,8 @@ addStrings({
     cIssues: "GitHub で Issue を作成 ↗",
     cNeedHelpH: "本当に困っていることがありますか？",
     cNeedHelp: "無料の相談先のページにある窓口を利用してください。こちらは実在します。",
+
+    cMap: "架空の住所の地図",
 
     pageTitle_privacy: "Haisai — プライバシー",
     prH: "プライバシー",
@@ -252,6 +256,8 @@ addStrings({
     cIssues: "GitHub တွင် issue ဖွင့်ရန် ↗",
     cNeedHelpH: "အမှန်တကယ် ပြဿနာအတွက် အကူအညီ လိုပါသလား?",
     cNeedHelp: "အရင်းအမြစ်များ စာမျက်နှာရှိ အခမဲ့ ဝန်ဆောင်မှုများကို အသုံးပြုပါ။ ၎င်းတို့သည် အမှန်တကယ် ဖြစ်သည်။",
+
+    cMap: "စိတ်ကူးယဉ် လိပ်စာ၏ မြေပုံ",
 
     pageTitle_privacy: "Haisai — ကိုယ်ရေးလုံခြုံမှု",
     prH: "ကိုယ်ရေးလုံခြုံမှု",

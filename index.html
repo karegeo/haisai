@@ -23,7 +23,7 @@
   <section class="hero">
     <div class="hero-in">
       <div class="eyebrow" data-i18n="heroEyebrow"></div>
-      <h1 class="hero-h" data-i18n="heroH"></h1>
+      <h1 class="hero-h" data-i18n-html="heroHtml"></h1>
       <p class="hero-p" data-i18n="heroP"></p>
       <div class="hero-cta">
         <a class="btn primary" href="#start" data-i18n="heroStart"></a>
@@ -52,7 +52,7 @@
         <li><button type="button" class="steplink" data-go="4" disabled><span class="num">5</span> <span data-i18n="step5"></span></button></li>
       </ol>
 
-      <button type="button" class="diarybtn" data-action="diary">📓 <span data-i18n="diaryBtn"></span> <span class="count" id="diaryCount" hidden></span></button>
+      <button type="button" class="diarybtn" data-action="diary"><span data-i18n="diaryBtn"></span> <span class="count" id="diaryCount" hidden></span></button>
 
       <div class="privbox">
         <strong data-i18n="privBoxT"></strong>
@@ -81,11 +81,11 @@
           <span class="label" data-i18n="chooseConcern"></span>
           <div class="choices" role="radiogroup">
             <button class="choice selected" type="button" role="radio" aria-checked="true" data-issue="harassment">
-              <b><span aria-hidden="true">🛡</span> <span data-i18n="issue_harassment"></span></b>
+              <b><span data-i18n="issue_harassment"></span></b>
               <small class="desc" data-i18n="issue_harassmentDesc"></small>
             </button>
             <button class="choice" type="button" role="radio" aria-checked="false" data-issue="overtime">
-              <b><span aria-hidden="true">⏱</span> <span data-i18n="issue_overtime"></span> <span class="badge" data-i18n="previewBadge"></span></b>
+              <b><span data-i18n="issue_overtime"></span> <span class="badge" data-i18n="previewBadge"></span></b>
               <small class="desc" data-i18n="issue_overtimeDesc"></small>
             </button>
           </div>
@@ -340,7 +340,7 @@
       <div class="stage" data-stage="diary">
         <div class="card">
           <div class="stagehead">
-            <div class="stepno">📓</div>
+            <div class="stepno">✎</div>
             <div><h2 data-i18n="diaryH"></h2><p class="sub" data-i18n="diarySub"></p></div>
           </div>
           <div class="notice warn" data-i18n-html="diaryNoticeHtml"></div>
@@ -373,10 +373,10 @@
     <h2 data-i18n="pillarsH"></h2>
     <p class="sub" data-i18n="pillarsSub"></p>
     <div class="pillargrid">
-      <div class="pillar"><span class="picon">🤝</span><b data-i18n="pil1T"></b><p data-i18n="pil1"></p></div>
-      <div class="pillar"><span class="picon">🏛️</span><b data-i18n="pil2T"></b><p data-i18n="pil2"></p></div>
-      <div class="pillar"><span class="picon">⚖️</span><b data-i18n="pil3T"></b><p data-i18n="pil3"></p></div>
-      <div class="pillar ai"><span class="picon">🧩</span><b data-i18n="pil4T"></b><p data-i18n="pil4"></p></div>
+      <div class="pillar"><b data-i18n="pil1T"></b><p data-i18n="pil1"></p></div>
+      <div class="pillar"><b data-i18n="pil2T"></b><p data-i18n="pil2"></p></div>
+      <div class="pillar"><b data-i18n="pil3T"></b><p data-i18n="pil3"></p></div>
+      <div class="pillar ai"><b data-i18n="pil4T"></b><p data-i18n="pil4"></p></div>
     </div>
   </section>
 

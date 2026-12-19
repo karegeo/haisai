@@ -33,7 +33,7 @@ addStrings({
 
     /* Hero */
     heroEyebrow: "People · Infrastructure · Law",
-    heroH: "You don't have to face it alone. Haisai helps you reach the people who can help.",
+    heroHtml: "You don't have to face it <mark>alone</mark>. Haisai helps you reach the people who can help.",
     heroP: "Japan already has free labour offices, counsellors, unions and lawyers, and its labour law protects foreign workers too. Haisai is not a person and won't pretend to be one. It helps you put what happened into words, in your language and in Japanese, so your first conversation with a real person goes further.",
     heroStart: "Start privately →",
     heroSample: "Try a sample case",
@@ -253,7 +253,7 @@ addStrings({
     trust3: "Nothing shared without you",
     trust4: "Anonymous by default",
     trustMore: "How we protect you →",
-    privBoxT: "🔒 Stays on this device",
+    privBoxT: "Stays on this device",
     privBox: "Nothing you type is sent or saved. Closing the page deletes it.",
     deleteAll: "Delete everything now",
     q_person: "Talk to a person",
@@ -316,7 +316,7 @@ addStrings({
     footerSource: "GitHub のソースコード",
 
     heroEyebrow: "人・仕組み・法律",
-    heroH: "ひとりで抱え込まなくていい。Haisai は、力になれる人のもとへ届くお手伝いをします。",
+    heroHtml: "ひとりで<mark>抱え込まなくていい</mark>。Haisai は、力になれる人のもとへ届くお手伝いをします。",
     heroP: "日本には無料の労働相談窓口、カウンセラー、労働組合、弁護士がすでにあり、労働法は外国人労働者も守ります。Haisai は人ではなく、人のふりもしません。起きたことをあなたの言葉と日本語で整理し、実際の相談相手との最初の会話を実りあるものにするお手伝いをします。",
     heroStart: "ひとりで始める →",
     heroSample: "サンプルの事例を試す",
@@ -526,7 +526,7 @@ addStrings({
     trust3: "同意なしに共有しません",
     trust4: "最初から匿名",
     trustMore: "プライバシーの守り方 →",
-    privBoxT: "🔒 この端末の中だけ",
+    privBoxT: "この端末の中だけ",
     privBox: "入力した内容は送信も保存もされません。ページを閉じると消えます。",
     deleteAll: "今すぐすべて削除",
     q_person: "人と話したい",
@@ -589,7 +589,7 @@ addStrings({
     footerSource: "GitHub ရှိ source code",
 
     heroEyebrow: "လူ · အခြေခံအဆောက်အအုံ · ဥပဒေ",
-    heroH: "တစ်ယောက်တည်း ရင်မဆိုင်ရပါ။ ကူညီနိုင်သူများထံ ရောက်အောင် Haisai က ကူညီပေးပါသည်။",
+    heroHtml: "<mark>တစ်ယောက်တည်း</mark> ရင်မဆိုင်ရပါ။ ကူညီနိုင်သူများထံ ရောက်အောင် Haisai က ကူညီပေးပါသည်။",
     heroP: "ဂျပန်တွင် အခမဲ့ အလုပ်သမား ရုံးများ၊ အကြံပေးများ၊ သမဂ္ဂများနှင့် ရှေ့နေများ ရှိပြီးသား ဖြစ်ပြီး အလုပ်သမား ဥပဒေသည် နိုင်ငံခြားသား အလုပ်သမားများကိုလည်း ကာကွယ်ပါသည်။ Haisai သည် လူ မဟုတ်ပါ၊ လူဟန်လည်း မဆောင်ပါ။ ဖြစ်ခဲ့သည်ကို သင့်ဘာသာစကားနှင့် ဂျပန်ဘာသာဖြင့် ပြုစုရန် ကူညီပေးသဖြင့် အမှန်တကယ် လူတစ်ဦးနှင့် ပထမဆုံး စကားပြောရာတွင် ပိုမို အကျိုးရှိစေပါသည်။",
     heroStart: "လျှို့ဝှက်စွာ စတင်ရန် →",
     heroSample: "နမူနာ ကိစ္စကို စမ်းကြည့်ရန်",
@@ -801,7 +801,7 @@ addStrings({
     trust3: "သင့်ခွင့်ပြုချက်မပါဘဲ မမျှဝေပါ",
     trust4: "မူလအားဖြင့် အမည်မသိ",
     trustMore: "သင့်ကို မည်သို့ ကာကွယ်သနည်း →",
-    privBoxT: "🔒 ဤစက်ပေါ်တွင်သာ",
+    privBoxT: "ဤစက်ပေါ်တွင်သာ",
     privBox: "သင်ရိုက်ထည့်သမျှ မပို့ပါ၊ မသိမ်းပါ။ စာမျက်နှာကို ပိတ်လျှင် ပျက်သွားပါမည်။",
     deleteAll: "အားလုံး ယခု ဖျက်ရန်",
     q_person: "လူတစ်ဦးနှင့် စကားပြောရန်",

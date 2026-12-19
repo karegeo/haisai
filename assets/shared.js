@@ -75,7 +75,7 @@ function renderChrome() {
           <div class="brand">${BRANDMARK}<span class="brandname">Haisai</span><span class="demotag">DEMO</span></div>
           <p class="ftag" data-i18n="footerAbout"></p>
           <p class="fmuted" data-i18n="footerAI"></p>
-          <p class="fpriv">🔒 <a href="privacy.html" data-keep-lang data-i18n="footerPrivacy"></a></p>
+          <p class="fpriv"><a href="privacy.html" data-keep-lang data-i18n="footerPrivacy"></a></p>
           <div class="social">
             <a href="${REPO_URL}" target="_blank" rel="noreferrer" aria-label="GitHub">${GH}</a>
           </div>
