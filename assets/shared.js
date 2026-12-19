@@ -5,7 +5,7 @@
 const HAISAI = { lang: "en-simple", hooks: [] };
 /* Simple English is the default; it is left out of links and the address bar. */
 const DEFAULT_LANG = "en-simple";
-const FURI_VERSION = 10;
+const FURI_VERSION = 13;
 const REPO_URL = "https://github.com/karegeo/haisai";
 
 const $ = (id) => document.getElementById(id);
@@ -139,7 +139,8 @@ function applyLang(lang) {
   $$("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
   $$("[data-i18n-ph]").forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
   $$("[data-i18n-title]").forEach((el) => (el.title = t(el.dataset.i18nTitle)));
-  $$(".langsel").forEach((s) => (s.value = lang));
+  // A menu without this exact language (the chat-language menu) shows its base language.
+  $$(".langsel").forEach((s) => (s.value = s.querySelector(`option[value="${lang}"]`) ? lang : baseLang(lang)));
   $$(".langnote").forEach((n) => (n.hidden = true));
   // Carry the language across pages in the URL (nothing is stored on the device).
   $$("[data-keep-lang]").forEach((a) => {

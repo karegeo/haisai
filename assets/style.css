@@ -104,6 +104,11 @@ a{color:var(--brand)}
 .hero-note{margin:24px 0 0;font-size:17px;max-width:680px}
 .linkbtn{border:0;background:none;padding:0;color:var(--brand);font-weight:650;font-size:16px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-align:left}
 .linkbtn:hover{color:var(--brand-strong)}
+.ailine{margin:12px 0 0;font-size:16px}
+.aipanel p{margin:0 0 12px}
+.aipanel form{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.aipanel input{width:100%;max-width:420px}
+.aitranslate{margin:10px 0 0;font-size:16px}
 mark{background:linear-gradient(transparent 58%,#f6d9c2 58%);color:inherit;padding:0 .05em}
 
 /* ── Tool layout ── */
