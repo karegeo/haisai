@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Haisai — Partners (demo) [Hackathon demo · not a real service]</title>
+  <meta name="description" content="Hackathon demo, not a real service. Fictional example partners: worker-support groups, unions and (joke) lawyers.">
+  <meta name="theme-color" content="#1f5f7a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="partners">
+<!-- Text: assets/i18n-pages.js. Listings: assets/data.js. Header/footer: assets/shared.js. -->
+<div id="site-header"></div>
+
+<main id="main" class="page">
+  <header class="pagehead">
+    <h1 data-i18n="pH"></h1>
+    <p class="sub" data-i18n="pSub"></p>
+  </header>
+  <div class="notice warn" data-i18n-html="pDisclaimerHtml"></div>
+
+  <h2 class="sech" data-i18n="pFreeH"></h2>
+  <div class="cards" id="partnersFree"></div>
+
+  <h2 class="sech" data-i18n="pPaidH"></h2>
+  <div class="cards" id="partnersPaid"></div>
+
+  <p class="helper center" data-i18n="pNoFee"></p>
+
+  <section class="whobox">
+    <h2 class="sech" data-i18n="whoH"></h2>
+    <ul class="wholist">
+      <li data-i18n-html="who_lawyer"></li>
+      <li data-i18n-html="who_sharoushi"></li>
+      <li data-i18n-html="who_gyosei"></li>
+      <li data-i18n-html="who_union"></li>
+      <li data-i18n-html="who_ngo"></li>
+    </ul>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/i18n-pages.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/shared.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>
