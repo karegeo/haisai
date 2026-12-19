@@ -1,0 +1,98 @@
+/* Design version "zine" — a photocopied community flyer.
+   Typewriter text, black and white with one risograph blue, sticker labels stuck on at an
+   angle, tape on the boxes, dashed "cut here" lines. Looks made by hand at a workers' centre. */
+:root{
+  --paper:#fbfaf5;
+  --paper-2:#f0eee6;
+  --white:#ffffff;
+  --ink:#111111;
+  --indigo:#0d5fb8;
+  --indigo-pale:#e3edf8;
+  --red:#111111;
+  --yellow:#ffe14d;
+  --yellow-pale:#fff6c9;
+  --green:#111111;
+  --green-pale:#ffffff;
+  --serif:"Arial Black","Helvetica Neue",Helvetica,"Hiragino Kaku Gothic StdN","Noto Sans JP",sans-serif;
+  --mono:"Courier Prime","Courier New",ui-monospace,"Hiragino Sans","Noto Sans JP","Noto Sans Myanmar",monospace;
+  --rule:2px solid #111;
+}
+body{font-family:var(--mono);font-size:17px;line-height:1.65;background-image:radial-gradient(#11111110 1px,transparent 1px);background-size:6px 6px}
+html:lang(ja) body,html:lang(my) body{font-family:var(--sans)}
+.hero-h,.stage h2,.pillars h2,.dont h2,.pagehead h1,.precta h2,.sech,.minih,.cardh,.plan h3,.brandname{font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+html:lang(ja) .hero-h,html:lang(my) .hero-h,html:lang(ja) .stage h2,html:lang(my) .stage h2{text-transform:none}
+a{text-decoration-style:wavy;text-decoration-thickness:1.5px;text-underline-offset:4px}
+
+/* Stickers */
+.demobar{background:#111;color:#fff;border:0;font-weight:400}
+.demotag{background:var(--yellow);color:#111;transform:rotate(-3deg);display:inline-block}
+.badge,.joke,.online{transform:rotate(-2deg);background:var(--yellow);color:#111;border:2px solid #111}
+.badge.real,.badge.free{background:#fff;color:#111}
+.badge.fake{background:#111;color:var(--yellow)}
+mark{background:none;color:inherit;padding:0;box-shadow:inset 0 -.38em 0 var(--yellow)}
+
+/* Header */
+.top{background:var(--paper);border-bottom:3px dashed #111}
+.brandmark{background:#111;transform:rotate(-4deg)}
+.nav a{font-family:var(--mono)}
+.nav a[aria-current="page"]{border-bottom:0;background:var(--yellow)}
+.exit{background:#111;color:var(--yellow)}
+
+/* Hero */
+.hero{border-bottom:3px dashed #111}
+.hero-h{font-size:54px;line-height:1.02}
+
+/* Tape on boxes */
+.card,.rcard,.pcard,.plan{position:relative}
+.card:before,.rcard:before,.pcard:before{content:'';position:absolute;top:-12px;left:50%;width:110px;height:24px;margin-left:-55px;background:#e8e2c8;opacity:.9;transform:rotate(-2deg);border-left:1px dashed #c9c1a0;border-right:1px dashed #c9c1a0}
+.card{border:2px solid #111;box-shadow:6px 6px 0 #111}
+.stepno{background:#111;transform:rotate(-3deg)}
+.notice{border:2px dashed #111;border-left-width:2px;background:#fff}
+.notice.warn{background:var(--yellow-pale)}
+.privbox,.urgent,.paybox,.anonbox{border:2px dashed #111;border-left-width:2px;background:#fff}
+.urgent{background:var(--yellow)}
+.btn{border:2px solid #111;font-family:var(--mono);font-weight:700;box-shadow:3px 3px 0 #111}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.primary{background:var(--indigo);border-color:#111}
+.diarybtn:hover{background:var(--yellow)}
+.choice.selected{outline:0;background:var(--yellow-pale);box-shadow:inset 0 0 0 3px #111}
+.choice.selected b:before{content:'✗ ';color:var(--indigo)}
+.steps{border-top:0}
+.steps li{border-bottom:1px dashed #111}
+.num{border-radius:0}
+.steps li.done .num:after{content:'✗'}
+.chatbar{background:var(--indigo)}
+.bot{border:2px solid #111;box-shadow:3px 3px 0 #111}
+.user{background:#111}
+.quick button{box-shadow:2px 2px 0 #111}
+.phone{background:none;border:2px solid #111;transform:rotate(-1deg)}
+.phone a{font-family:var(--mono)}
+
+/* Sections */
+.pillars h2,.dont h2{border-top:0;padding-top:0}
+.dontlist{border-top:2px dashed #111}
+.dontlist li{border-bottom:2px dashed #111}
+.dontlist li:nth-child(odd){border-right:2px dashed #111}
+.dontlist li:before{background:#111;content:'✗'}
+.pagehead h1{border-bottom:3px dashed #111}
+.wholist li{border-bottom:1px dashed #111}
+
+/* Closing block: a torn-off poster */
+.precta{background:var(--yellow);color:#111;border-top:3px dashed #111}
+.btn.light{background:#111;color:#fff;border-color:#111}
+.site-footer{background:#111}
+.site-footer .brandmark{background:var(--yellow)}
+.site-footer h4{color:var(--yellow);border-bottom:1px dashed #fbfaf5}
+.fbottom{border-top:1px dashed #fbfaf5}
+@media(max-width:860px){.hero-h{font-size:36px}.how li{transform:none!important}}
+.prose p{background:#fff;border:2px solid #111;padding:14px 18px}
+.prose p:nth-child(odd){transform:rotate(-.5deg)}
+.prose p:nth-child(even){transform:rotate(.5deg)}
+.prose p.ai{background:var(--indigo);color:#fff}
+.ctalink{color:#111}
+.ctalink:hover{background:#fff}
+.badge{text-transform:none}
+html{overflow-x:clip}
+.brandsub{display:none}
+.nav a{font-size:15px;padding:6px 7px}
+.exit,.langpick select{font-size:14px}

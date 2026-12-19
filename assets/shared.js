@@ -1,6 +1,6 @@
 /* Haisai — shared by every page: header, footer, language, quick exit, toast.
    Each page has <div id="site-header"></div> and <div id="site-footer"></div>
-   and sets <body data-page="home|partners|resources|contact">. */
+   and sets <body data-page="home|partners|resources|privacy|contact">. */
 
 const HAISAI = { lang: "en", hooks: [] };
 const REPO_URL = "https://github.com/karegeo/haisai";
@@ -20,6 +20,7 @@ const NAV = [
   ["home", "index.html", "nav_home"],
   ["partners", "partners.html", "nav_partners"],
   ["resources", "resources.html", "nav_resources"],
+  ["privacy", "privacy.html", "nav_privacy"],
   ["contact", "contact.html", "nav_contact"],
 ];
 
@@ -48,25 +49,73 @@ function renderChrome() {
       </div>
     </header>`;
 
+  const GH = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>';
+  const link = (href, key, ext) =>
+    ext
+      ? `<a href="${href}" target="_blank" rel="noreferrer" data-i18n="${key}"></a>`
+      : `<a href="${href}" data-keep-lang data-i18n="${key}"></a>`;
+
   $("site-footer").outerHTML = `
+    <section class="precta" aria-labelledby="ctaH">
+      <div class="precta-in">
+        <div class="precta-text">
+          <h2 id="ctaH" data-i18n="ctaH"></h2>
+          <p data-i18n="ctaP"></p>
+        </div>
+        <div class="precta-btns">
+          <a class="btn big light" href="index.html#start" data-keep-lang data-i18n="heroStart"></a>
+          <a class="ctalink" href="resources.html" data-keep-lang data-i18n="ctaPerson"></a>
+        </div>
+      </div>
+    </section>
     <footer class="site-footer">
       <div class="fwrap">
         <div class="fcol fabout">
           <div class="brand">${BRANDMARK}<span class="brandname">Haisai</span><span class="demotag">DEMO</span></div>
-          <p data-i18n="footerAbout"></p>
+          <p class="ftag" data-i18n="footerAbout"></p>
           <p class="fmuted" data-i18n="footerAI"></p>
+          <p class="fpriv"><a href="privacy.html" data-keep-lang data-i18n="footerPrivacy"></a></p>
+          <div class="social">
+            <a href="${REPO_URL}" target="_blank" rel="noreferrer" aria-label="GitHub">${GH}</a>
+          </div>
         </div>
         <div class="fcol">
-          <h4 data-i18n="footerPages"></h4>
-          ${NAV.map(([, href, key]) => `<a href="${href}" data-keep-lang data-i18n="${key}"></a>`).join("")}
+          <h4 data-i18n="fUse"></h4>
+          ${link("index.html#start", "fStart")}
+          ${link("partners.html", "nav_partners")}
+          ${link("resources.html", "nav_resources")}
+        </div>
+        <div class="fcol">
+          <h4 data-i18n="fTrust"></h4>
+          ${link("privacy.html", "nav_privacy")}
+          ${link("index.html#dont", "fDont")}
+          ${link(REPO_URL, "footerSource", true)}
+          ${link(REPO_URL + "/issues", "fIssue", true)}
         </div>
         <div class="fcol">
           <h4 data-i18n="footerEmergency"></h4>
           <p data-i18n-html="footerEmergencyHtml"></p>
-          <p>TELL Lifeline <a href="tel:0357740992">03-5774-0992</a></p>
+          <p>TELL Lifeline<br><a href="tel:0357740992">03-5774-0992</a></p>
+          <p><span data-i18n="fHotline"></span><br><a href="tel:0120531401">0120-531-401</a> · <a href="tel:0120531407">0120-531-407</a></p>
+        </div>
+        <div class="fcol">
+          <h4 data-i18n="fContact"></h4>
+          <p class="fmuted"><span data-i18n="cAddr"></span> <em data-i18n="fFictional"></em></p>
+          ${link("contact.html", "nav_contact")}
         </div>
       </div>
-      <div class="fbottom">© 2026 Team Haisai · <a href="${REPO_URL}" target="_blank" rel="noreferrer" data-i18n="footerSource"></a></div>
+      <div class="fbottom">
+        <span>© 2026 Team Haisai · <span data-i18n="subDemo"></span></span>
+        <nav class="flegal">
+          ${link("privacy.html", "nav_privacy")}
+          ${link("contact.html", "nav_contact")}
+        </nav>
+        <label class="langpick"><span class="sr" data-i18n="langLabel"></span>
+          <select class="langsel">
+            <option value="en">English</option><option value="ja">日本語</option><option value="my">မြန်မာ</option>
+          </select>
+        </label>
+      </div>
     </footer>`;
 
   $$(".exit").forEach((b) => b.addEventListener("click", quickExit));
@@ -90,7 +139,10 @@ function applyLang(lang) {
   $$("[data-keep-lang]").forEach((a) => {
     a.dataset.base ||= a.getAttribute("href");
     const [path, hash] = a.dataset.base.split("#");
-    a.href = path + (lang === "en" ? "" : "?lang=" + lang) + (hash ? "#" + hash : "");
+    const q = new URLSearchParams();
+    if (lang !== "en") q.set("lang", lang);
+    if (HAISAI.theme !== THEMES[0]) q.set("design", HAISAI.theme);
+    a.href = path + (q.toString() ? "?" + q : "") + (hash ? "#" + hash : "");
   });
   const url = new URL(location.href);
   lang === "en" ? url.searchParams.delete("lang") : url.searchParams.set("lang", lang);
@@ -146,10 +198,36 @@ function quickExit() {
   window.location.replace("https://www.google.com/search?q=weather");
 }
 
+/* ───────── Design versions (for comparing looks during the hackathon) ─────────
+   Each version is one CSS file in assets/themes/ layered over style.css.
+   Pick one with ?design=<name>; links keep it, like the language. */
+
+const THEMES = ["notice", "plain", "zine", "letter"];
+HAISAI.theme = THEMES.includes(new URLSearchParams(location.search).get("design"))
+  ? new URLSearchParams(location.search).get("design")
+  : THEMES[0];
+if (HAISAI.theme !== THEMES[0])
+  document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="assets/themes/${HAISAI.theme}.css">`);
+document.documentElement.dataset.design = HAISAI.theme;
+
+function renderDesignPicker() {
+  const opts = THEMES.map((n) => `<option value="${n}"${n === HAISAI.theme ? " selected" : ""}>${n}</option>`).join("");
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    `<label class="designpick"><span>Design</span><select>${opts}</select></label>`
+  );
+  document.querySelector(".designpick select").addEventListener("change", (e) => {
+    const url = new URL(location.href);
+    e.target.value === THEMES[0] ? url.searchParams.delete("design") : url.searchParams.set("design", e.target.value);
+    location.href = url;
+  });
+}
+
 /* ───────── Start ───────── */
 
 function startPage() {
   renderChrome();
+  renderDesignPicker();
   if (!$("toast")) document.body.insertAdjacentHTML("beforeend", '<div class="toast" id="toast" role="status" aria-live="polite"></div>');
   document.addEventListener("keydown", (e) => e.key === "Escape" && e.shiftKey && quickExit());
   $$(".langsel").forEach((s) => s.addEventListener("change", onLangChange));

@@ -11,9 +11,12 @@ Haisai helps a foreign worker in Japan who is facing harassment at work. It turn
 | `index.html` | Landing, the five-step flow (concern → guided interview → two-language record → where to get help → next step), the private incident diary, and "what we deliberately don't do" |
 | `partners.html` | Fictional partners: free/pro bono and paid, including joke references (Daredevil, Atticus Finch, Ace Attorney, Better Call Saul), plus "who does what in Japan" |
 | `resources.html` | **Real** free services and official law resources: 110/119, TELL Lifeline, Yorisoi, MHLW hotline, Oita Labour Bureau, Houterasu, labour-law translations |
+| `privacy.html` | Privacy promises, what is true in this demo vs. design commitments for a real service, how anonymization works, and what no app can protect |
 | `contact.html` | A fictional office address, clearly marked as not real |
 
-Every page has the same header and footer and a "[Hackathon demo · not a real service]" suffix in the browser tab title.
+Haisai is about people, infrastructure and law, not AI: the helper says plainly that it is automated and not a person, and "Talk to a person" goes straight to the free services. In step 3 the record is anonymized by default (name, place, people present, phone numbers and emails), and any other names the worker lists become [hidden A], [hidden B] in both languages.
+
+Every page has the same header, a closing call-to-action block, a multi-column footer and a slim legal bar, and a "[Hackathon demo · not a real service]" suffix in the browser tab title.
 
 ## Files
 
@@ -28,6 +31,12 @@ Every page has the same header and footer and a "[Hackathon demo · not a real s
 | `assets/pages.js` | Renders the partners and resources pages |
 
 To change wording, edit the i18n files. To add or change a listing, edit `assets/data.js`.
+
+## Design versions
+
+The look is CSS. `assets/style.css` is the base ("notice"), and each file in `assets/themes/` is an alternative layered on top: `plain` (public-service website), `zine` (photocopied community flyer) and `letter` (a personal letter). Switch with the **Design** picker in the bottom-left corner, or add `?design=plain` to the address; links keep the choice.
+
+House rules for every design: no small grey text, no small uppercase labels above headlines, no rows of checkmark badges, no numbered card grids, and never two buttons side by side (one button per area; other actions are plain links).
 
 ## Real numbers
 

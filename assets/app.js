@@ -123,8 +123,10 @@ const ANSWERS = {
   write: () => t(state.issue === "harassment" ? "a_writeHarassment" : "a_writeOvertime"),
   options: () => t("a_options"),
   lang: () => t("a_lang"),
+  person: () => t("a_person"),
 };
 const KEYWORDS = {
+  person: /\bperson\b|human|someone|talk to|人と話|人間|担当者|လူတစ်ဦး|လူနှင့်/i,
   lang: /language|interpret|translat|言語|通訳|翻訳|ဘာသာ|စကားပြန်/i,
   write: /write|record|note|evidence|記録|メモ|証拠|မှတ်/i,
   options: /option|help|where|who|support|hotline|相談|窓口|どこ|ရွေးချယ်|အကူအညီ/i,
@@ -134,8 +136,9 @@ function onQuick(kind) {
   if (kind === "interview") return addBubble(t("q_interview"), "user"), startInterview();
   if (kind === "skip") return addBubble(t("q_skip"), "user"), botSay("iq_skipped"), nextQuestion();
   if (kind === "stop") return addBubble(t("q_stop"), "user"), endInterview("iq_stopped");
-  addBubble(t(kind === "lang" ? "q_langFull" : "q_" + kind), "user");
+  addBubble(t(kind === "lang" || kind === "person" ? `q_${kind}Full` : "q_" + kind), "user");
   setTimeout(() => addBubble(ANSWERS[kind]()), 300);
+  if (kind === "person") setTimeout(() => go(3), 1600);
 }
 
 $("chatForm").addEventListener("submit", (e) => {
@@ -150,12 +153,37 @@ $("chatForm").addEventListener("submit", (e) => {
   }
   const key = Object.keys(KEYWORDS).find((k) => KEYWORDS[k].test(text));
   setTimeout(() => addBubble(key ? ANSWERS[key]() : t("a_default")), 300);
+  if (key === "person") setTimeout(() => go(3), 1600);
 });
 
 /* ───────── Stage 3: the record, in the worker's language and in Japanese ───────── */
 
+/* Anonymization happens here, in the browser, before anything could be shared.
+   It removes the name, place and people present, masks phone numbers and emails,
+   and replaces any words the worker lists with [hidden A], [hidden B]… */
+const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
+const PHONE = /(\+?\d[\d\s()-]{7,}\d)/g;
+
+function hideList() {
+  return [...new Set(val("hideWords").split(/[,、，;]/).map((w) => w.trim()).filter((w) => w.length > 1))]
+    .sort((a, b) => b.length - a.length); // longest first, so "Green Farm" wins over "Green"
+}
+
+function anonymize(text, lang) {
+  const L = (k) => I18N[lang][k] ?? I18N.en[k];
+  const words = hideList();
+  const letters = new Map(hideList().slice().sort().map((w, i) => [w, String.fromCharCode(65 + (i % 26))]));
+  for (const w of words) {
+    const re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    text = text.replace(re, fill(L("hiddenTag"), { x: letters.get(w) }));
+  }
+  if ($("anonymize").checked) text = text.replace(EMAIL, L("hiddenField")).replace(PHONE, L("hiddenField"));
+  return text;
+}
+
 function buildRecord(lang) {
   const L = (k) => I18N[lang][k] ?? I18N.en[k];
+  const anon = $("anonymize").checked;
   let untranslated = false;
   // Value of a field for the record in `lang`. For Japanese, use the checked sample
   // translation when available; otherwise keep the worker's original words and mark them.
@@ -177,32 +205,36 @@ function buildRecord(lang) {
     L("recTitle"),
     `${L("d_created")}: ${fmtTime(state.createdAt || new Date(), lang)}`,
     "",
-    `${L("d_name")}: ${workerName(lang)}`,
+    `${L("d_name")}: ${anon ? L("anonymous") : workerName(lang)}`,
     `${L("d_concern")}: ${L("issue_" + state.issue)}`,
     `${L("d_period")}: ${v("when")}`,
-    `${L("d_location")}: ${v("where")}`,
+    `${L("d_location")}: ${anon && val("where") ? L("hiddenField") : v("where")}`,
     `${L("d_frequency")}: ${L("freq_" + $("freq").value)}`,
     "",
     `■ ${L("d_account")}`,
     v("story"),
   ];
-  if (state.issue === "harassment") lines.push("", `■ ${L("d_witnesses")}`, v("witnesses"));
+  if (state.issue === "harassment")
+    lines.push("", `■ ${L("d_witnesses")}`, anon && val("witnesses") ? L("hiddenField") : v("witnesses"));
   lines.push("", `■ ${L("d_records")}`, v("evidence"));
   if (diary) lines.push("", `■ ${L("d_diary")}`, ...diary);
   lines.push("", `■ ${L("d_clarify")}`, `・${L("d_q1")}`, `・${L("d_q2")}`, `・${L("d_q3")}`);
 
   if (lang === "ja") $("untranslatedNote").hidden = !untranslated;
-  return lines.join("\n");
+  return anonymize(lines.join("\n"), lang);
 }
 
 function renderJapanese() {
   $("recordJa").textContent = buildRecord("ja");
 }
 
-$("diaryInclude").addEventListener("change", () => {
+function rebuildRecords() {
   $("summary").value = buildRecord(HAISAI.lang);
   renderJapanese();
-});
+}
+$("diaryInclude").addEventListener("change", rebuildRecords);
+$("anonymize").addEventListener("change", rebuildRecords);
+$("hideWords").addEventListener("input", rebuildRecords);
 
 async function copyJapanese() {
   try {
@@ -297,7 +329,8 @@ function render() {
 }
 
 function reset() {
-  ["when", "where", "story", "witnesses", "evidence", "summary", "nickname", "chatInput", "diaryText"].forEach((id) => ($(id).value = ""));
+  ["when", "where", "story", "witnesses", "evidence", "summary", "nickname", "chatInput", "diaryText", "hideWords"].forEach((id) => ($(id).value = ""));
+  $("anonymize").checked = true;
   $("anon").value = "anon";
   $("nicknameWrap").hidden = true;
   $("freq").value = "repeated";
